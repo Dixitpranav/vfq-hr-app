@@ -4,7 +4,7 @@
 
 # Self-service scoping for Leave Application: employee sees own records, manager sees own plus team, HR sees all.
 roles = frappe.db.get_all("Has Role", filters={"parent": user, "parenttype": "User"}, pluck="role")
-open_roles = ["HR Manager", "HR User", "System Manager", "Administrator"]
+open_roles = ["HR Manager", "HR User", "System Manager", "Administrator", "HR Ops", "HR Ops - VFQ Email"]
 is_open = user == "Administrator"
 for r in roles:
     if r in open_roles:

@@ -115,3 +115,14 @@ def coi_form_attachment(employee, form_url):
 	finally:
 		frappe.set_user(current_user)
 	return f.name
+
+
+def coi_reply_mailbox():
+	"""The mailbox the system reads (incoming email account), used as sender/Reply-To for COI
+	emails so the employee's signed reply comes back into the system and is filed automatically.
+	Prefers the default incoming account, then any enabled incoming account."""
+	for filters in ({"enable_incoming": 1, "default_incoming": 1}, {"enable_incoming": 1}):
+		email = frappe.db.get_value("Email Account", filters, "email_id", order_by="creation asc")
+		if email:
+			return email
+	return None

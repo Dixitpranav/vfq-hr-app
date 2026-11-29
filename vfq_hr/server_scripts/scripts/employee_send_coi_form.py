@@ -28,7 +28,7 @@ else:
         if fid:
             attachments.append(fid)
     try:
-        frappe.call("frappe.core.doctype.communication.email.make", doctype="Employee", name=emp.name, subject=subject, content=message, recipients=recipient, communication_medium="Email", send_email=1, attachments=attachments)
+        frappe.call("frappe.core.doctype.communication.email.make", doctype="Employee", name=emp.name, subject=subject, content=message, recipients=recipient, communication_medium="Email", send_email=1, attachments=attachments, sender=vfq_coi_reply_mailbox())
         coi_status = "Sent"
         coi_note = "COI form emailed to " + recipient + " on " + frappe.utils.formatdate(frappe.utils.today()) + ". Waiting for the signed copy by reply."
     except Exception as e:

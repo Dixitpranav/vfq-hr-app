@@ -16,11 +16,19 @@
 		return !route.length || !route[0] || route[0] === "desktop";
 	}
 
-	function allowed_workspaces() {
+	// The dock as this user sees it: the site's arrangement (boot.dock) when there is one,
+	// else the app's own dock from app_data. Both are already permission-filtered.
+	function vfq_dock() {
+		var site = (frappe.boot.dock || {}).vfq_hr;
+		if (site && site.length) return site;
 		var app = (frappe.boot.app_data || []).find(function (a) {
 			return a.app_name === "vfq_hr";
 		});
-		return ((app && app.dock) || [])
+		return (app && app.dock) || [];
+	}
+
+	function allowed_workspaces() {
+		return vfq_dock()
 			.filter(function (e) {
 				return e.link_type === "Workspace";
 			})
@@ -39,10 +47,7 @@
 
 	function landing_route() {
 		try {
-			var app = (frappe.boot.app_data || []).find(function (a) {
-				return a.app_name === "vfq_hr";
-			});
-			var dock = (app && app.dock) || [];
+			var dock = vfq_dock();
 			for (var i = 0; i < dock.length; i++) {
 				var e = dock[i];
 				if (e.link_type !== "Workspace" || !(frappe.ui.sidebar_item && frappe.ui.sidebar_item.get_route)) continue;

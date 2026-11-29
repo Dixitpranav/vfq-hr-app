@@ -9,25 +9,17 @@
    "added": 0,
    "hidden": 0,
    "icon": "users-soft",
+   "link_to": "HR Operations",
+   "link_type": "Workspace",
+   "title": "HR Operations"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "users-soft",
    "link_to": "HR",
    "link_type": "Workspace",
    "title": "HR"
-  },
-  {
-   "added": 0,
-   "hidden": 0,
-   "icon": "data-table-soft",
-   "link_to": "Masters",
-   "link_type": "Workspace",
-   "title": "Masters"
-  },
-  {
-   "added": 0,
-   "hidden": 0,
-   "icon": "podium-soft",
-   "link_to": "Reports",
-   "link_type": "Workspace",
-   "title": "Reports"
   },
   {
    "added": 0,

@@ -60,6 +60,7 @@ def after_migrate():
 	ensure_branding_fields()
 	clear_branding_cache()
 	ensure_default_app()
+	hide_retired_workspaces()
 	ensure_coi_setup()
 	ensure_workspaces()
 	apply_workspace_visibility()
@@ -308,6 +309,19 @@ def apply_hr_settings():
 # ------------------------------------------------------- sidebar visibility
 OWN_MODULE = "VFQ HR"
 WORKSPACE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "vfq_hr", "workspace")
+
+
+RETIRED_WORKSPACES = ("Masters", "Reports")
+
+
+def hide_retired_workspaces():
+	"""v16: hide the old Masters / Reports workspaces (covered by HR Operations). Insert-only:
+	a site that has already customised them keeps its choice."""
+	if not frappe.db.exists("DocType", "Custom Workspace"):
+		return
+	for ws in RETIRED_WORKSPACES:
+		if frappe.db.exists("Workspace", ws) and not frappe.db.exists("Custom Workspace", {"workspace": ws}):
+			frappe.get_doc({"doctype": "Custom Workspace", "workspace": ws, "visibility": "Hidden"}).insert(ignore_permissions=True)
 
 
 def ensure_default_app():
