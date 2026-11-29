@@ -183,7 +183,8 @@ doctype_js = {
  "Employee": [
   "public/js/client_scripts/employee/auto_calculate_probation_date.js",
   "public/js/client_scripts/employee/employee_function_tree_filters.js",
-  "public/js/client_scripts/employee/employee_activation_and_hr_ops_controls.js"
+  "public/js/client_scripts/employee/employee_activation_and_hr_ops_controls.js",
+  "public/js/client_scripts/employee/vfq_hr_employee_extras.js"
  ],
  "Annual Performance Review": [
   "public/js/client_scripts/annual_performance_review/annual_performance_review_calculation_on_scores.js",
@@ -209,7 +210,8 @@ doctype_js = {
  ],
  "Employee Exit": [
   "public/js/client_scripts/employee_exit/employee_exit_reason_list.js",
-  "public/js/client_scripts/employee_exit/employee_exit_field_ownership_view.js"
+  "public/js/client_scripts/employee_exit/employee_exit_field_ownership_view.js",
+  "public/js/client_scripts/employee_exit/vfq_hr_employee_exit_extras.js"
  ],
  "Department": [
   "public/js/client_scripts/department/department_function_tree_filters.js"
@@ -345,6 +347,7 @@ fixtures = [
      "Employee Exit-custom_notify_employee_email",
      "Employee Exit-custom_notify_manager_email",
      "Employee Exit-custom_position_released",
+     "Employee Exit-custom_reports_to_name",
      "Employee Exit-custom_resignation_cb",
      "Employee Exit-custom_resignation_section",
      "Employee Exit-custom_signed_acceptance",
@@ -727,7 +730,9 @@ fixtures = [
      "Employee Exit-hr_approver-permlevel",
      "Employee Exit-hr_approver_email-permlevel",
      "Employee Exit-last_working_day-description",
+     "Employee Exit-last_working_day-mandatory_depends_on",
      "Employee Exit-last_working_day-read_only_depends_on",
+     "Employee Exit-last_working_day-reqd",
      "Employee Exit-main-field_order",
      "Employee Exit-notice_date-default",
      "Employee Exit-notice_date-label",
@@ -1314,3 +1319,6 @@ doc_events["Company"]["on_update"] = "vfq_hr.branding.clear_branding_cache"
 _emp = doc_events.setdefault("Employee", {})
 _bv = _emp.get("before_validate")
 _emp["before_validate"] = ([_bv] if isinstance(_bv, str) else list(_bv or [])) + ["vfq_hr.employee_defaults.fill_employee_defaults"]
+# v16: holidays come from Holiday List Assignment; keep it in step with the employee's list.
+_ou = _emp.get("on_update")
+_emp["on_update"] = ([_ou] if isinstance(_ou, str) else list(_ou or [])) + ["vfq_hr.employee_defaults.sync_holiday_list_assignment"]

@@ -5177,6 +5177,19 @@
   "doctype": "Custom Field"
  },
  {
+  "doctype": "Custom Field",
+  "name": "Employee Exit-custom_reports_to_name",
+  "dt": "Employee Exit",
+  "fieldname": "custom_reports_to_name",
+  "label": "Reporting Manager",
+  "fieldtype": "Data",
+  "read_only": 1,
+  "fetch_from": "reports_to.employee_name",
+  "insert_after": "reports_to",
+  "module": "VFQ HR",
+  "is_system_generated": 0
+ },
+ {
   "name": "Employee Exit-custom_notify_manager_email",
   "docstatus": 0,
   "idx": 1,

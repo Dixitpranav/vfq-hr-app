@@ -61,6 +61,8 @@ def after_migrate():
 	clear_branding_cache()
 	ensure_default_app()
 	hide_retired_workspaces()
+	ensure_hr_ops_access()
+	disable_superseded_client_scripts()
 	ensure_coi_setup()
 	ensure_workspaces()
 	apply_workspace_visibility()
@@ -312,6 +314,58 @@ WORKSPACE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "vfq_hr
 
 
 RETIRED_WORKSPACES = ("Masters", "Reports")
+
+HR_OPS_ROLES = ("HR Ops", "HR Ops - VFQ Email")
+# Read access HR Ops need for onboarding and the leave allocation process.
+HR_OPS_READ = ("Leave Policy Mapping", "Leave Type", "Holiday List", "Holiday List Assignment", "Leave Application",
+               "Supplier", "Leave Ledger Entry", "Leave Policy Assignment", "Leave Allocation", "Leave Policy")
+HR_OPS_REPORTS = ("Employee Leave Balance", "Employee Leave Balance Summary")
+
+
+# Temporary site Client Scripts used while testing on the v16 site; the app now ships them.
+SUPERSEDED_CLIENT_SCRIPTS = ("VFQ HR - Employee Activation Fixes", "VFQ HR - Record Signed COI",
+                             "VFQ HR - Employee Exit Manager Name")
+
+
+def disable_superseded_client_scripts():
+	for name in SUPERSEDED_CLIENT_SCRIPTS:
+		if frappe.db.get_value("Client Script", name, "enabled"):
+			frappe.db.set_value("Client Script", name, "enabled", 0)
+
+
+def ensure_hr_ops_access():
+	"""Give HR Ops read access to the leave set-up and its reports. Only adds; never removes."""
+	from frappe.permissions import add_permission, get_all_perms, update_permission_property
+
+	for role in HR_OPS_ROLES:
+		if not frappe.db.exists("Role", role):
+			continue
+		for dt in HR_OPS_READ:
+			if not frappe.db.exists("DocType", dt):
+				continue
+			try:
+				has = [p for p in get_all_perms(role) if p.parent == dt and not p.permlevel]
+				if not has:
+					add_permission(dt, role, 0)
+				if not any(p.get("read") for p in has):
+					update_permission_property(dt, role, 0, "read", 1)
+			except Exception:
+				frappe.log_error(title=f"VFQ HR: HR Ops read on {dt}")
+	for report in HR_OPS_REPORTS:
+		if not frappe.db.exists("Report", report):
+			continue
+		try:
+			name = frappe.db.get_value("Custom Role", {"report": report})
+			doc = frappe.get_doc("Custom Role", name) if name else frappe.get_doc(
+				{"doctype": "Custom Role", "report": report,
+				 "roles": [{"role": r.role} for r in frappe.get_doc("Report", report).roles]})
+			have = {r.role for r in doc.roles}
+			for role in HR_OPS_ROLES:
+				if role not in have and frappe.db.exists("Role", role):
+					doc.append("roles", {"role": role})
+			doc.save(ignore_permissions=True)
+		except Exception:
+			frappe.log_error(title=f"VFQ HR: HR Ops access to report {report}")
 
 
 def hide_retired_workspaces():

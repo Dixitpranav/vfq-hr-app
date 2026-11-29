@@ -14,7 +14,7 @@
  "hide_custom": 0,
  "public": 1,
  "is_hidden": 0,
- "content": "[{\"id\": \"fjohdyf7sd\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Your Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"yejo9c4lr6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Workforce Plan\", \"col\": 3}}, {\"id\": \"yl8fcn72xx\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Job Requisition\", \"col\": 3}}, {\"id\": \"pgej71ezyn\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Job Opening\", \"col\": 3}}, {\"id\": \"j3k2xt3zjk\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Job Applicant\", \"col\": 3}}, {\"id\": \"ihsv1vznzx\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Interview\", \"col\": 3}}, {\"id\": \"dbw76dnuxr\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"CXO Hiring Approval\", \"col\": 3}}, {\"id\": \"788q3w0cyo\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Employee\", \"col\": 3}}, {\"id\": \"cojxp0kkt3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Employees To Be Activated\", \"col\": 3}}, {\"id\": \"mpba6v5954\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Leave Application\", \"col\": 3}}, {\"id\": \"42gij74efy\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Leave Allocation\", \"col\": 3}}, {\"id\": \"zaty8uu95r\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Probation Review\", \"col\": 3}}, {\"id\": \"m6y4j7u6qt\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Probation Extension\", \"col\": 3}}, {\"id\": \"gs3s8rf5jz\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Mid-Year Review\", \"col\": 3}}, {\"id\": \"9bvf72ud8m\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Annual Performance Review\", \"col\": 3}}, {\"id\": \"trg05c0b3m\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Employee Exit\", \"col\": 3}}, {\"id\": \"rogudj4h8y\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Organizational Chart\", \"col\": 3}}, {\"id\": \"hz4yu4s7m8\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Frappe HR App\", \"col\": 3}}, {\"id\": \"odkv9axqas\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"nuo5z29jq5\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Reports & Masters</b></span>\", \"col\": 12}}, {\"id\": \"3yk8fpdyv2\", \"type\": \"card\", \"data\": {\"card_name\": \"Workforce Planning\", \"col\": 4}}, {\"id\": \"js7pn6ioi\", \"type\": \"card\", \"data\": {\"card_name\": \"Requisition & Opening\", \"col\": 4}}, {\"id\": \"6yubrwrgyw\", \"type\": \"card\", \"data\": {\"card_name\": \"Candidates\", \"col\": 4}}, {\"id\": \"luij7m5osy\", \"type\": \"card\", \"data\": {\"card_name\": \"CXO Approval & Onboarding\", \"col\": 4}}, {\"id\": \"z1hrkb4984\", \"type\": \"card\", \"data\": {\"card_name\": \"Leaves\", \"col\": 4}}, {\"id\": \"2hzmwtblvl\", \"type\": \"card\", \"data\": {\"card_name\": \"Probation & Performance\", \"col\": 4}}, {\"id\": \"42d2bplwrz\", \"type\": \"card\", \"data\": {\"card_name\": \"Exit\", \"col\": 4}}, {\"id\": \"03hlv2va8u\", \"type\": \"card\", \"data\": {\"card_name\": \"End-to-End\", \"col\": 4}}]",
+ "content": "[{\"id\": \"vfqhe001\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Onboarding &amp; Activation</b></span>\", \"col\": 12}}, {\"id\": \"vfqsh002\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Pending Activation\", \"col\": 3}}, {\"id\": \"vfqsh003\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"COI Awaiting Signed Copy\", \"col\": 3}}, {\"id\": \"vfqsh004\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Employee\", \"col\": 3}}, {\"id\": \"vfqsh005\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Activation and COI Status\", \"col\": 3}}, {\"id\": \"vfqsp009\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"fjohdyf7sd\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Your Shortcuts</b></span>\", \"col\": 12}}, {\"id\": \"yejo9c4lr6\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Workforce Plan\", \"col\": 3}}, {\"id\": \"yl8fcn72xx\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Job Requisition\", \"col\": 3}}, {\"id\": \"pgej71ezyn\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Job Opening\", \"col\": 3}}, {\"id\": \"j3k2xt3zjk\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Job Applicant\", \"col\": 3}}, {\"id\": \"ihsv1vznzx\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Interview\", \"col\": 3}}, {\"id\": \"dbw76dnuxr\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"CXO Hiring Approval\", \"col\": 3}}, {\"id\": \"mpba6v5954\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Leave Application\", \"col\": 3}}, {\"id\": \"42gij74efy\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Leave Allocation\", \"col\": 3}}, {\"id\": \"zaty8uu95r\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Probation Review\", \"col\": 3}}, {\"id\": \"m6y4j7u6qt\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Probation Extension\", \"col\": 3}}, {\"id\": \"gs3s8rf5jz\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Mid-Year Review\", \"col\": 3}}, {\"id\": \"9bvf72ud8m\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Annual Performance Review\", \"col\": 3}}, {\"id\": \"trg05c0b3m\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Employee Exit\", \"col\": 3}}, {\"id\": \"rogudj4h8y\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Organizational Chart\", \"col\": 3}}, {\"id\": \"hz4yu4s7m8\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Frappe HR App\", \"col\": 3}}, {\"id\": \"odkv9axqas\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"nuo5z29jq5\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Reports & Masters</b></span>\", \"col\": 12}}, {\"id\": \"3yk8fpdyv2\", \"type\": \"card\", \"data\": {\"card_name\": \"Workforce Planning\", \"col\": 4}}, {\"id\": \"js7pn6ioi\", \"type\": \"card\", \"data\": {\"card_name\": \"Requisition & Opening\", \"col\": 4}}, {\"id\": \"6yubrwrgyw\", \"type\": \"card\", \"data\": {\"card_name\": \"Candidates\", \"col\": 4}}, {\"id\": \"luij7m5osy\", \"type\": \"card\", \"data\": {\"card_name\": \"CXO Approval & Onboarding\", \"col\": 4}}, {\"id\": \"z1hrkb4984\", \"type\": \"card\", \"data\": {\"card_name\": \"Leaves\", \"col\": 4}}, {\"id\": \"2hzmwtblvl\", \"type\": \"card\", \"data\": {\"card_name\": \"Probation & Performance\", \"col\": 4}}, {\"id\": \"42d2bplwrz\", \"type\": \"card\", \"data\": {\"card_name\": \"Exit\", \"col\": 4}}, {\"id\": \"03hlv2va8u\", \"type\": \"card\", \"data\": {\"card_name\": \"End-to-End\", \"col\": 4}}]",
  "doctype": "Workspace",
  "number_cards": [],
  "links": [
@@ -1334,26 +1334,6 @@
    "parentfield": "roles",
    "parenttype": "Workspace",
    "doctype": "Has Role"
-  },
-  {
-   "name": "7aa91jqb8h",
-   "docstatus": 0,
-   "idx": 21,
-   "role": "HR Ops",
-   "parent": "HR",
-   "parentfield": "roles",
-   "parenttype": "Workspace",
-   "doctype": "Has Role"
-  },
-  {
-   "name": "7aa9pv8j3l",
-   "docstatus": 0,
-   "idx": 22,
-   "role": "HR Ops - VFQ Email",
-   "parent": "HR",
-   "parentfield": "roles",
-   "parenttype": "Workspace",
-   "doctype": "Has Role"
   }
  ],
  "shortcuts": [
@@ -1493,27 +1473,6 @@
    "doc_view": "List",
    "kanban_board": null,
    "label": "Employee",
-   "icon": null,
-   "restrict_to_domain": null,
-   "report_ref_doctype": null,
-   "stats_filter": null,
-   "color": "Grey",
-   "format": null,
-   "parent": "HR",
-   "parentfield": "shortcuts",
-   "parenttype": "Workspace",
-   "doctype": "Workspace Shortcut"
-  },
-  {
-   "name": "1jinv79dt5",
-   "docstatus": 0,
-   "idx": 8,
-   "type": "URL",
-   "link_to": null,
-   "url": "/app/employee?custom_activation_status=To%20be%20activated",
-   "doc_view": "",
-   "kanban_board": null,
-   "label": "Employees To Be Activated",
    "icon": null,
    "restrict_to_domain": null,
    "report_ref_doctype": null,
@@ -1713,6 +1672,34 @@
    "parentfield": "shortcuts",
    "parenttype": "Workspace",
    "doctype": "Workspace Shortcut"
+  },
+  {
+   "doctype": "Workspace Shortcut",
+   "label": "Pending Activation",
+   "type": "DocType",
+   "doc_view": "List",
+   "color": "Orange",
+   "link_to": "Employee",
+   "format": "{} Pending",
+   "stats_filter": "[[\"Employee\", \"custom_activation_status\", \"=\", \"To be activated\"]]"
+  },
+  {
+   "doctype": "Workspace Shortcut",
+   "label": "COI Awaiting Signed Copy",
+   "type": "DocType",
+   "doc_view": "List",
+   "color": "Blue",
+   "link_to": "Employee",
+   "format": "{} Awaiting",
+   "stats_filter": "[[\"Employee\", \"custom_coi_status\", \"=\", \"Sent\"]]"
+  },
+  {
+   "doctype": "Workspace Shortcut",
+   "label": "Activation and COI Status",
+   "type": "Report",
+   "doc_view": "",
+   "color": "Grey",
+   "link_to": "HR - Onboarding - Activation and COI Status"
   }
  ],
  "type": "Workspace",

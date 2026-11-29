@@ -11,6 +11,10 @@ for f in ["custom_employee_signed_on", "custom_manager_signed_on", "custom_hr_si
         changed = True
 if changed:
     stage = "HR-Approved" if doc.get("custom_hr_signed_on") else ("Manager-Approved" if doc.get("custom_manager_signed_on") else "Employee-Signed")
+    fname = "Resignation-Acknowledgement-" + doc.name + "-" + stage + ".pdf"
+    if frappe.db.exists("File", {"attached_to_doctype": "Employee Exit", "attached_to_name": doc.name, "file_name": fname}):
+        changed = False  # this stage is already attached
+if changed:
     pdf = frappe.attach_print("Employee Exit", doc.name, print_format="Resignation Acknowledgement")
     f = frappe.get_doc({"doctype": "File", "file_name": "Resignation-Acknowledgement-" + doc.name + "-" + stage + ".pdf", "attached_to_doctype": "Employee Exit", "attached_to_name": doc.name, "content": pdf.get("fcontent"), "is_private": 1})
     f.insert(ignore_permissions=True)

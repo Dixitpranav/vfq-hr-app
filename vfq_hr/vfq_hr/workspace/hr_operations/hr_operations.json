@@ -1,0 +1,175 @@
+{
+ "name": "HR Operations",
+ "label": "HR Operations",
+ "title": "HR Operations",
+ "icon": "users",
+ "sequence_id": 5,
+ "content": "[{\"id\": \"vfqhe001\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Onboarding &amp; Activation</b></span>\", \"col\": 12}}, {\"id\": \"vfqsh002\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Pending Activation\", \"col\": 3}}, {\"id\": \"vfqsh003\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"COI Awaiting Signed Copy\", \"col\": 3}}, {\"id\": \"vfqsh004\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"COI Sending Failed\", \"col\": 3}}, {\"id\": \"vfqsh005\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Employee\", \"col\": 3}}, {\"id\": \"vfqsp006\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"vfqhe007\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Leave Setup &amp; Allocation</b></span>\", \"col\": 12}}, {\"id\": \"vfqsh008\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Leave Policy Mapping\", \"col\": 3}}, {\"id\": \"vfqsh009\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Leave Policy Assignment\", \"col\": 3}}, {\"id\": \"vfqsh010\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Leave Allocation\", \"col\": 3}}, {\"id\": \"vfqsh011\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Leave Application\", \"col\": 3}}, {\"id\": \"vfqsh012\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Leave Policy\", \"col\": 3}}, {\"id\": \"vfqsh013\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Leave Type\", \"col\": 3}}, {\"id\": \"vfqsh014\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Holiday List\", \"col\": 3}}, {\"id\": \"vfqsh015\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Holiday List Assignment\", \"col\": 3}}, {\"id\": \"vfqsh016\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Vendors\", \"col\": 3}}, {\"id\": \"vfqsp017\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"vfqhe018\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Reports</b></span>\", \"col\": 12}}, {\"id\": \"vfqsh019\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Activation and COI Status\", \"col\": 3}}, {\"id\": \"vfqsh020\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Employee Leave Balance\", \"col\": 3}}, {\"id\": \"vfqsh021\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Leave Balance Summary\", \"col\": 3}}, {\"id\": \"vfqsp022\", \"type\": \"spacer\", \"data\": {\"col\": 12}}]",
+ "shortcuts": [
+  {
+   "doctype": "Workspace Shortcut",
+   "label": "Pending Activation",
+   "type": "DocType",
+   "doc_view": "List",
+   "color": "Orange",
+   "link_to": "Employee",
+   "format": "{} Pending",
+   "stats_filter": "[[\"Employee\", \"custom_activation_status\", \"=\", \"To be activated\"]]"
+  },
+  {
+   "doctype": "Workspace Shortcut",
+   "label": "COI Awaiting Signed Copy",
+   "type": "DocType",
+   "doc_view": "List",
+   "color": "Blue",
+   "link_to": "Employee",
+   "format": "{} Awaiting",
+   "stats_filter": "[[\"Employee\", \"custom_coi_status\", \"=\", \"Sent\"]]"
+  },
+  {
+   "doctype": "Workspace Shortcut",
+   "label": "COI Sending Failed",
+   "type": "DocType",
+   "doc_view": "List",
+   "color": "Red",
+   "link_to": "Employee",
+   "format": "{} Failed",
+   "stats_filter": "[[\"Employee\", \"custom_coi_status\", \"=\", \"Sending Failed\"]]"
+  },
+  {
+   "doctype": "Workspace Shortcut",
+   "label": "Employee",
+   "type": "DocType",
+   "doc_view": "List",
+   "color": "Grey",
+   "link_to": "Employee"
+  },
+  {
+   "doctype": "Workspace Shortcut",
+   "label": "Leave Policy Mapping",
+   "type": "DocType",
+   "doc_view": "List",
+   "color": "Grey",
+   "link_to": "Leave Policy Mapping"
+  },
+  {
+   "doctype": "Workspace Shortcut",
+   "label": "Leave Policy Assignment",
+   "type": "DocType",
+   "doc_view": "List",
+   "color": "Grey",
+   "link_to": "Leave Policy Assignment"
+  },
+  {
+   "doctype": "Workspace Shortcut",
+   "label": "Leave Allocation",
+   "type": "DocType",
+   "doc_view": "List",
+   "color": "Grey",
+   "link_to": "Leave Allocation"
+  },
+  {
+   "doctype": "Workspace Shortcut",
+   "label": "Leave Application",
+   "type": "DocType",
+   "doc_view": "List",
+   "color": "Grey",
+   "link_to": "Leave Application"
+  },
+  {
+   "doctype": "Workspace Shortcut",
+   "label": "Leave Policy",
+   "type": "DocType",
+   "doc_view": "List",
+   "color": "Grey",
+   "link_to": "Leave Policy"
+  },
+  {
+   "doctype": "Workspace Shortcut",
+   "label": "Leave Type",
+   "type": "DocType",
+   "doc_view": "List",
+   "color": "Grey",
+   "link_to": "Leave Type"
+  },
+  {
+   "doctype": "Workspace Shortcut",
+   "label": "Holiday List",
+   "type": "DocType",
+   "doc_view": "List",
+   "color": "Grey",
+   "link_to": "Holiday List"
+  },
+  {
+   "doctype": "Workspace Shortcut",
+   "label": "Holiday List Assignment",
+   "type": "DocType",
+   "doc_view": "List",
+   "color": "Grey",
+   "link_to": "Holiday List Assignment"
+  },
+  {
+   "doctype": "Workspace Shortcut",
+   "label": "Vendors",
+   "type": "DocType",
+   "doc_view": "List",
+   "color": "Grey",
+   "link_to": "Supplier"
+  },
+  {
+   "doctype": "Workspace Shortcut",
+   "label": "Activation and COI Status",
+   "type": "Report",
+   "doc_view": "",
+   "color": "Grey",
+   "link_to": "HR - Onboarding - Activation and COI Status"
+  },
+  {
+   "doctype": "Workspace Shortcut",
+   "label": "Employee Leave Balance",
+   "type": "Report",
+   "doc_view": "",
+   "color": "Grey",
+   "link_to": "Employee Leave Balance"
+  },
+  {
+   "doctype": "Workspace Shortcut",
+   "label": "Leave Balance Summary",
+   "type": "Report",
+   "doc_view": "",
+   "color": "Grey",
+   "link_to": "Employee Leave Balance Summary"
+  }
+ ],
+ "links": [],
+ "charts": [],
+ "number_cards": [],
+ "quick_lists": [],
+ "custom_blocks": [],
+ "roles": [
+  {
+   "doctype": "Has Role",
+   "role": "HR Ops"
+  },
+  {
+   "doctype": "Has Role",
+   "role": "HR Ops - VFQ Email"
+  },
+  {
+   "doctype": "Has Role",
+   "role": "System Manager"
+  }
+ ],
+ "parent_page": "",
+ "restrict_to_domain": "",
+ "hide_custom": 0,
+ "indicator_color": null,
+ "doctype": "Workspace",
+ "module": "VFQ HR",
+ "type": "Workspace",
+ "public": 1,
+ "standard": 1,
+ "is_hidden": 0,
+ "for_user": "",
+ "modified": "2026-11-25 12:00:00.000000"
+}

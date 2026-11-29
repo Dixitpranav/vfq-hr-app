@@ -5065,5 +5065,27 @@
   "value": "Official Email (VFQ)",
   "property_type": "Data",
   "is_system_generated": 0
+ },
+ {
+  "doctype": "Property Setter",
+  "name": "Employee Exit-last_working_day-reqd",
+  "doctype_or_field": "DocField",
+  "doc_type": "Employee Exit",
+  "field_name": "last_working_day",
+  "property": "reqd",
+  "property_type": "Check",
+  "value": "0",
+  "is_system_generated": 0
+ },
+ {
+  "doctype": "Property Setter",
+  "name": "Employee Exit-last_working_day-mandatory_depends_on",
+  "doctype_or_field": "DocField",
+  "doc_type": "Employee Exit",
+  "field_name": "last_working_day",
+  "property": "mandatory_depends_on",
+  "property_type": "Code",
+  "value": "eval:doc.workflow_state=='Pending HR Approval' && (frappe.user.has_role('HR Manager') || frappe.user.has_role('HR User') || frappe.user.has_role('System Manager'))",
+  "is_system_generated": 0
  }
 ]

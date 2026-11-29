@@ -2086,6 +2086,12 @@
    "fieldname": "custom_coi_folder",
    "fieldtype": "Data",
    "options": null
+  },
+  {
+   "dt": "Employee Exit",
+   "fieldname": "custom_reports_to_name",
+   "fieldtype": "Data",
+   "options": null
   }
  ],
  "property_setters": [
@@ -3990,6 +3996,18 @@
    "field_name": "company_email",
    "property": "label",
    "value": "Official Email (VFQ)"
+  },
+  {
+   "doc_type": "Employee Exit",
+   "field_name": "last_working_day",
+   "property": "reqd",
+   "value": "0"
+  },
+  {
+   "doc_type": "Employee Exit",
+   "field_name": "last_working_day",
+   "property": "mandatory_depends_on",
+   "value": "eval:doc.workflow_state=='Pending HR Approval' && (frappe.user.has_role('HR Manager') || frappe.user.has_role('HR User') || frappe.user.has_role('System Manager'))"
   }
  ],
  "custom_docperm": [
@@ -8762,13 +8780,36 @@
  ],
  "workspaces": [
   {
+   "name": "HR Operations",
+   "shortcuts": [
+    "Activation and COI Status",
+    "COI Awaiting Signed Copy",
+    "COI Sending Failed",
+    "Employee",
+    "Employee Leave Balance",
+    "Holiday List",
+    "Holiday List Assignment",
+    "Leave Allocation",
+    "Leave Application",
+    "Leave Balance Summary",
+    "Leave Policy",
+    "Leave Policy Assignment",
+    "Leave Policy Mapping",
+    "Leave Type",
+    "Pending Activation",
+    "Vendors"
+   ],
+   "cards": []
+  },
+  {
    "name": "HR",
    "shortcuts": [
+    "Activation and COI Status",
     "Annual Performance Review",
+    "COI Awaiting Signed Copy",
     "CXO Hiring Approval",
     "Employee",
     "Employee Exit",
-    "Employees To Be Activated",
     "Frappe HR App",
     "Interview",
     "Job Applicant",
@@ -8778,6 +8819,7 @@
     "Leave Application",
     "Mid-Year Review",
     "Organizational Chart",
+    "Pending Activation",
     "Probation Extension",
     "Probation Review",
     "Workforce Plan"
@@ -8791,45 +8833,6 @@
     "Probation & Performance",
     "Requisition & Opening",
     "Workforce Planning"
-   ]
-  },
-  {
-   "name": "Masters",
-   "shortcuts": [
-    "Department",
-    "Designation",
-    "Employment Type",
-    "Function",
-    "Job Applicant Source",
-    "Leave Type"
-   ],
-   "cards": [
-    "Budget & Cost",
-    "Leaves",
-    "Organization",
-    "Performance & Exit",
-    "Recruitment",
-    "Settings"
-   ]
-  },
-  {
-   "name": "Reports",
-   "shortcuts": [
-    "Employee Lifecycle Dashboard",
-    "HR Analytics Dashboard",
-    "HR Dashboard",
-    "Hiring Flow Dashboard",
-    "Recruitment Dashboard"
-   ],
-   "cards": [
-    "CXO Hiring Approval",
-    "End-to-End",
-    "Job Applicant",
-    "Job Opening",
-    "Job Requisition",
-    "Onboarding",
-    "Standard Reports",
-    "Workforce Plan"
    ]
   },
   {

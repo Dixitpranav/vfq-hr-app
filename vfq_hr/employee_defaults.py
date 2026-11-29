@@ -110,3 +110,45 @@ def backfill(dry_run=1, skip_pending=1):
 	if not dry_run:
 		frappe.db.commit()
 	return {"employees": touched, "fields": counts, "dry_run": dry_run}
+
+
+def sync_holiday_list_assignment(doc, method=None):
+	"""Frappe HR v16 reads holidays only from Holiday List Assignment, not from the Employee's
+	Holiday List field. Keep them in step: when the employee's holiday list is set or changed
+	(by the vendor rule or by HR), submit an assignment for it.
+
+	New employee: effective from the later of the joining date and the list's start.
+	Changed list on an existing employee: effective from today.
+	"""
+	if getattr(frappe.flags, "vfq_hr_disable_logic", False) or frappe.flags.in_install or frappe.flags.in_migrate:
+		return
+	if not doc.get("holiday_list") or not frappe.db.exists("DocType", "Holiday List Assignment"):
+		return
+	current = frappe.get_all(
+		"Holiday List Assignment",
+		filters={"applicable_for": "Employee", "assigned_to": doc.name, "docstatus": 1},
+		fields=["holiday_list", "from_date"],
+		order_by="from_date desc",
+		limit=1,
+	)
+	if current and current[0].holiday_list == doc.holiday_list:
+		return
+	list_start = frappe.db.get_value("Holiday List", doc.holiday_list, "from_date")
+	if current:
+		from_date = frappe.utils.today()
+	else:
+		from_date = max(str(list_start or ""), str(doc.get("date_of_joining") or "")) or frappe.utils.today()
+	try:
+		hla = frappe.get_doc(
+			{
+				"doctype": "Holiday List Assignment",
+				"applicable_for": "Employee",
+				"assigned_to": doc.name,
+				"holiday_list": doc.holiday_list,
+				"from_date": from_date,
+			}
+		)
+		hla.insert(ignore_permissions=True)
+		hla.submit()
+	except Exception:
+		frappe.log_error(title=f"VFQ HR: holiday list assignment for {doc.name}")
