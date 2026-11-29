@@ -80,7 +80,12 @@ def update_website_context(context):
 	except Exception:
 		frappe.log_error(title="VFQ HR branding")
 		return
-	script = "<script>window.vfq_hr_branding = " + data + ";</script>" + '<script src="/assets/vfq_hr/js/vfq_hr_login.js"></script>'
+	from frappe.utils.jinja_globals import bundled_asset
+
+	script = (
+		"<script>window.vfq_hr_branding = " + data + ";</script>"
+		+ '<script src="' + bundled_asset("vfq_hr_login.bundle.js") + '"></script>'
+	)
 	context["body_include"] = (context.get("body_include") or "") + script
 
 

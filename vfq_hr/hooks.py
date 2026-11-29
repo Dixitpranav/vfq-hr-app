@@ -34,11 +34,12 @@ update_website_context = ["vfq_hr.branding.update_website_context"]
 
 # Desk-wide: send non-System-Managers from the apps desktop into their VFQ HR workspace,
 # and the brand-coloured desktop (Company > Portal Branding).
-app_include_js = ["/assets/vfq_hr/js/vfq_hr_desk.js"]
-app_include_css = ["/assets/vfq_hr/css/vfq_hr_desk.css"]
+app_include_js = ["vfq_hr_desk.bundle.js"]
+app_include_css = ["vfq_hr_desk.bundle.css"]
 
 # Branded sign-in page for every user (scoped to the login / reset-password pages).
-web_include_css = ["/assets/vfq_hr/css/vfq_hr_login.css"]
+# Bundles get a content hash at build time, so browsers always load the latest version.
+web_include_css = ["vfq_hr_login.bundle.css"]
 
 # Business logic: the site's Server Scripts, run from the app (no server_script_enabled needed).
 doc_events = {
