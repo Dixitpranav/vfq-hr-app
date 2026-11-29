@@ -89,6 +89,7 @@ def _safe_globals(restrict_commit_rollback=False):
 	g["vfq_budget_header"] = compat.budget_header
 	g["vfq_budget_accounts"] = compat.budget_accounts
 	g["vfq_budget_covers_year"] = compat.budget_covers_year
+	g["vfq_coi_form_attachment"] = compat.coi_form_attachment
 	if restrict_commit_rollback:
 		try:
 			for key in ("commit", "rollback", "add_index"):

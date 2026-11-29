@@ -74,3 +74,37 @@ def budget_line_query(doctype, txt, searchfield, start, page_len, filters):
 	rows = [r for r in rows if budget_covers_year(r.name, fy)]
 	start, page_len = int(start or 0), int(page_len or 20)
 	return [[r.name, r.get(title) or ""] for r in rows[start : start + page_len]]
+
+
+def coi_form_attachment(employee, form_url):
+	"""File id of the blank COI form, attached to this employee, for the COI email.
+
+	The template in HR Settings is a private file, so only its owner may attach it directly.
+	A File record for the same file, attached to the Employee, can be read by anyone who can
+	read the Employee (HR Ops), so the email can go out whoever clicks Activate / Send.
+	"""
+	if not (employee and form_url):
+		return None
+	existing = frappe.db.get_value(
+		"File", {"file_url": form_url, "attached_to_doctype": "Employee", "attached_to_name": employee}, "name"
+	)
+	if existing:
+		return existing
+	template = frappe.db.get_value(
+		"File", {"file_url": form_url}, ["name", "file_name", "is_private"], as_dict=True, order_by="creation asc"
+	)
+	if not template:
+		return None
+	f = frappe.get_doc(
+		{
+			"doctype": "File",
+			"file_url": form_url,
+			"file_name": template.file_name,
+			"is_private": template.is_private,
+			"attached_to_doctype": "Employee",
+			"attached_to_name": employee,
+		}
+	)
+	f.flags.ignore_permissions = True
+	f.insert(ignore_permissions=True)
+	return f.name

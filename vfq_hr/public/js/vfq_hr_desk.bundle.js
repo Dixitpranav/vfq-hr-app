@@ -62,11 +62,31 @@
 	function redirect_if_needed() {
 		if (busy || !restricted() || !(on_desktop() || on_blocked_vfq_workspace())) return;
 		busy = true;
-		frappe.set_route(landing_route());
+		var target = landing_route();
+		if (on_desktop()) {
+			// A full load avoids a race on first page load where the URL changes but the apps
+			// desktop stays on screen (and the VFQ HR tile then points at the current URL).
+			window.location.replace(target);
+			return;
+		}
+		frappe.set_route(target);
 		setTimeout(function () {
 			busy = false;
 		}, 1000);
 	}
+
+	// An app tile whose link is the page already in the address bar does nothing in the
+	// router; open it properly so the tile always works (all roles).
+	$(document).on("click", "#page-desktop .desktop-icon a", function (e) {
+		var href = $(this).attr("href") || "";
+		if (!href || href.indexOf("/") !== 0) return;
+		var here = window.location.pathname.replace(/\/+$/, "");
+		if (href.replace(/\/+$/, "") === here) {
+			e.preventDefault();
+			e.stopImmediatePropagation();
+			window.location.assign(href);
+		}
+	});
 
 	if (frappe.boot && frappe.boot.vfq_hr_brand_color) {
 		document.documentElement.style.setProperty("--vfq-brand", frappe.boot.vfq_hr_brand_color);

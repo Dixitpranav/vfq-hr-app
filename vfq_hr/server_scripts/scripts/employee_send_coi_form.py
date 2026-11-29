@@ -24,7 +24,7 @@ else:
     message = frappe.render_template(et.response_html or et.response, {"doc": emp})
     attachments = []
     if form_url:
-        fid = frappe.db.get_value("File", {"file_url": form_url, "attached_to_name": ["is", "set"]}, "name") or frappe.db.get_value("File", {"file_url": form_url}, "name")
+        fid = vfq_coi_form_attachment(emp.name, form_url)
         if fid:
             attachments.append(fid)
     try:
