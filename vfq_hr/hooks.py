@@ -1309,3 +1309,8 @@ fixtures = [
 # Branding changes on the Company apply immediately.
 doc_events.setdefault("Company", {})
 doc_events["Company"]["on_update"] = "vfq_hr.branding.clear_branding_cache"
+
+# Fill an Employee's empty fields from the hiring flow (mobile, salary, holiday list, approvers...).
+_emp = doc_events.setdefault("Employee", {})
+_bv = _emp.get("before_validate")
+_emp["before_validate"] = ([_bv] if isinstance(_bv, str) else list(_bv or [])) + ["vfq_hr.employee_defaults.fill_employee_defaults"]

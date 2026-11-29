@@ -67,7 +67,7 @@ def date_filters(pf, f, datefield):
         pf.append([datefield, "<=", f.get("to_date")])
     return pf
 
-CFG = json.loads("{\"dt\":\"CXO Hiring Approval\",\"sf\":\"workflow_state\",\"mode\":\"cxo\",\"label\":\"CXO Hiring Approval\",\"finals\":[\"Approved to onboard\",\"Rejected\"],\"fmap\":{\"company\":\"company\"},\"info\":[[\"title\",\"Title\",\"Data\"],[\"company\",\"Company\",\"Link\",\"Company\"],[\"total_applicants\",\"Applicants\",\"Int\"],[\"total_agreed_salary_usd\",\"Total Agreed Salary (USD)\",\"Currency\"]],\"stages\":[[\"Draft\",\"Draft\"],[\"Pending Head of OD Approval\",\"Head of OD\"],[\"Pending CHRO Approval\",\"CHRO\"],[\"Pending CAO Approval\",\"CAO\"],[\"Pending CEO Approval\",\"CEO\"]]}")
+CFG = json.loads("{\"dt\": \"CXO Hiring Approval\", \"sf\": \"workflow_state\", \"mode\": \"cxo\", \"label\": \"CXO Hiring Approval\", \"finals\": [\"Approved to onboard\", \"Rejected\"], \"fmap\": {\"company\": \"company\"}, \"info\": [[\"title\", \"Title\", \"Data\"], [\"company\", \"Company\", \"Link\", \"Company\"], [\"total_applicants\", \"Applicants\", \"Int\"], [\"total_agreed_salary_usd\", \"Total Agreed Salary (USD)\", \"Currency\"]], \"stages\": [[\"Draft\", \"Draft\"], [\"Pending Head of OD Approval\", \"Head of OD\"], [\"Pending CHRO Approval\", \"CHRO\"], [\"Pending CAO Approval\", \"CAO\"], [\"Pending CEO Approval\", \"CEO\"]]}")
 DT = CFG["dt"]
 SF = CFG["sf"]
 FINALS = CFG["finals"]

@@ -5,6 +5,7 @@ frappe.ui.form.on("Employee", {
     const roles = frappe.user_roles || [];
     const isAdmin = frappe.session.user === "Administrator" || roles.includes("System Manager");
     const isHRM = isAdmin || roles.includes("HR Manager");
+    const canActivate = isAdmin || roles.includes("HR Ops") || roles.includes("HR Ops - VFQ Email");
     const isOps = roles.includes("HR Ops") || roles.includes("HR Ops - VFQ Email");
     const pending = frm.doc.custom_activation_status === "To be activated";
 
@@ -20,7 +21,10 @@ frappe.ui.form.on("Employee", {
       frm.dashboard.set_headline_alert(frm.doc.company_email
         ? __("Awaiting activation: HR Ops to verify the details, complete missing personal fields and click <b>Activate</b>. Activation emails the COI form to the employee.")
         : __("Awaiting activation: the <b>Official Email (VFQ)</b> must be filled in (domain as set in HR Settings) before the employee can be activated."), "orange");
-      if (isOps || isHRM) {
+      if (!canActivate) { frm.remove_custom_button(__("Create User")); frm.remove_custom_button(__("Create User"), __("Actions")); frm.set_df_property("user_id", "read_only", 1); }
+      // The login created from the form is the official email when Official Email is empty.
+      if (canActivate && !frm.doc.company_email && frm.doc.user_id) { frm.set_value("company_email", frm.doc.user_id); frappe.show_alert({ message: __("Official Email filled from the linked user {0}. Save, then click Activate.", [frm.doc.user_id]), indicator: "blue" }, 8); }
+      if (canActivate) {
         frm.add_custom_button(__("Activate"), () => {
           if (frm.is_dirty()) { frappe.msgprint(__("Please save your changes first.")); return; }
           if (!frm.doc.company_email) { frappe.msgprint({ title: __("Official email required"), indicator: "orange", message: __("Enter the <b>Official Email (VFQ)</b> first (domain as set in HR Settings) and save.") }); frm.scroll_to_field("company_email"); return; }

@@ -4,12 +4,14 @@
 
 name = frappe.form_dict.get("employee")
 roles = frappe.get_all("Has Role", filters={"parent": frappe.session.user, "parenttype": "User"}, pluck="role")
-allowed = frappe.session.user == "Administrator" or len(set(roles) & set(["HR Ops", "HR Manager", "System Manager"])) > 0
+allowed = frappe.session.user == "Administrator" or len(set(roles) & set(["HR Ops", "HR Ops - VFQ Email", "System Manager"])) > 0
 if not allowed:
-    frappe.throw("Only HR Ops, HR Manager or System Manager can activate employees.", frappe.PermissionError)
+    frappe.throw("Only HR Ops or a System Manager can activate employees.", frappe.PermissionError)
 doc = frappe.get_doc("Employee", name)
 if doc.custom_activation_status != "To be activated":
     frappe.throw("Employee " + name + " is not awaiting activation.")
+if not doc.company_email and doc.user_id:
+    doc.company_email = doc.user_id
 doc.status = "Active"
 doc.custom_activation_status = "Activated"
 doc.custom_activated_by = frappe.session.user
