@@ -95,16 +95,23 @@ def coi_form_attachment(employee, form_url):
 	)
 	if not template:
 		return None
-	f = frappe.get_doc(
-		{
-			"doctype": "File",
-			"file_url": form_url,
-			"file_name": template.file_name,
-			"is_private": template.is_private,
-			"attached_to_doctype": "Employee",
-			"attached_to_name": employee,
-		}
-	)
-	f.flags.ignore_permissions = True
-	f.insert(ignore_permissions=True)
+	# Frappe only lets a user link an existing private file if they can already open it, so the
+	# employee's copy of the link is created as Administrator (the caller has already passed the
+	# activation / send checks); the session user is restored straight after.
+	current_user = frappe.session.user
+	try:
+		frappe.set_user("Administrator")
+		f = frappe.get_doc(
+			{
+				"doctype": "File",
+				"file_url": form_url,
+				"file_name": template.file_name,
+				"is_private": template.is_private,
+				"attached_to_doctype": "Employee",
+				"attached_to_name": employee,
+			}
+		)
+		f.insert(ignore_permissions=True)
+	finally:
+		frappe.set_user(current_user)
 	return f.name
