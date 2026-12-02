@@ -241,5 +241,14 @@
   "icon": "",
   "style": "Warning",
   "doctype": "Workflow State"
+ },
+ {
+  "name": "Cancelled",
+  "docstatus": 0,
+  "idx": 28,
+  "workflow_state_name": "Cancelled",
+  "icon": "remove",
+  "style": "Inverse",
+  "doctype": "Workflow State"
  }
 ]

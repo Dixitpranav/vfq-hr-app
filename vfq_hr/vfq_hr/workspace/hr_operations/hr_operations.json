@@ -4,7 +4,7 @@
  "title": "HR Operations",
  "icon": "users",
  "sequence_id": 5,
- "content": "[{\"id\": \"vfqhe001\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Onboarding &amp; Activation</b></span>\", \"col\": 12}}, {\"id\": \"vfqsh002\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Pending Activation\", \"col\": 3}}, {\"id\": \"vfqsh003\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"COI Awaiting Signed Copy\", \"col\": 3}}, {\"id\": \"vfqsh004\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"COI Sending Failed\", \"col\": 3}}, {\"id\": \"vfqsh005\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Employee\", \"col\": 3}}, {\"id\": \"vfqsp006\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"vfqhe007\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Leave Setup &amp; Allocation</b></span>\", \"col\": 12}}, {\"id\": \"vfqsh008\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Leave Policy Mapping\", \"col\": 3}}, {\"id\": \"vfqsh009\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Leave Policy Assignment\", \"col\": 3}}, {\"id\": \"vfqsh010\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Leave Allocation\", \"col\": 3}}, {\"id\": \"vfqsh011\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Leave Application\", \"col\": 3}}, {\"id\": \"vfqsh012\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Leave Policy\", \"col\": 3}}, {\"id\": \"vfqsh013\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Leave Type\", \"col\": 3}}, {\"id\": \"vfqsh014\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Holiday List\", \"col\": 3}}, {\"id\": \"vfqsh015\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Holiday List Assignment\", \"col\": 3}}, {\"id\": \"vfqsh016\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Vendors\", \"col\": 3}}, {\"id\": \"vfqsp017\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"vfqhe018\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Reports</b></span>\", \"col\": 12}}, {\"id\": \"vfqsh019\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Activation and COI Status\", \"col\": 3}}, {\"id\": \"vfqsh020\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Employee Leave Balance\", \"col\": 3}}, {\"id\": \"vfqsh021\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Leave Balance Summary\", \"col\": 3}}, {\"id\": \"vfqsp022\", \"type\": \"spacer\", \"data\": {\"col\": 12}}]",
+ "content": "[{\"id\":\"vfqhe001\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Onboarding &amp; Activation</b></span>\",\"col\":12}},{\"id\":\"vfqsh002\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Pending Activation\",\"col\":3}},{\"id\":\"vfqsh003\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"COI Awaiting Employee\",\"col\":3}},{\"id\":\"vfqsh004\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"COI Sending Failed\",\"col\":3}},{\"id\":\"vfqsh005\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Employee\",\"col\":3}},{\"id\":\"vfqsp006\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"vfqcoi01\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>COI Declarations</b></span>\",\"col\":12}},{\"id\":\"vfqcoi02\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"COI Pending\",\"col\":3}},{\"id\":\"vfqcoi03\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"COI Links Expired\",\"col\":3}},{\"id\":\"vfqcoi04\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"COI Submitted\",\"col\":3}},{\"id\":\"vfqcoi05\",\"type\":\"number_card\",\"data\":{\"number_card_name\":\"COI Potential Conflicts\",\"col\":3}},{\"id\":\"vfqcoi06\",\"type\":\"chart\",\"data\":{\"chart_name\":\"COI Declarations by Status\",\"col\":6}},{\"id\":\"vfqcoi07\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"COI Declarations\",\"col\":6}},{\"id\":\"vfqcoi08\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"COI Declaration Register\",\"col\":3}},{\"id\":\"vfqcoi09\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"COI Declared Relationships\",\"col\":3}},{\"id\":\"vfqcoi10\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"vfqhe007\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Leave Setup &amp; Allocation</b></span>\",\"col\":12}},{\"id\":\"vfqsh008\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Leave Policy Mapping\",\"col\":3}},{\"id\":\"vfqsh009\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Leave Policy Assignment\",\"col\":3}},{\"id\":\"vfqsh010\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Leave Allocation\",\"col\":3}},{\"id\":\"vfqsh011\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Leave Application\",\"col\":3}},{\"id\":\"vfqsh012\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Leave Policy\",\"col\":3}},{\"id\":\"vfqsh013\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Leave Type\",\"col\":3}},{\"id\":\"vfqsh014\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Holiday List\",\"col\":3}},{\"id\":\"vfqsh015\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Holiday List Assignment\",\"col\":3}},{\"id\":\"vfqsh016\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Vendors\",\"col\":3}},{\"id\":\"vfqsp017\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"vfqhe018\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Reports</b></span>\",\"col\":12}},{\"id\":\"vfqsh019\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Activation and COI Status\",\"col\":3}},{\"id\":\"vfqsh020\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Employee Leave Balance\",\"col\":3}},{\"id\":\"vfqsh021\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Leave Balance Summary\",\"col\":3}},{\"id\":\"vfqsp022\",\"type\":\"spacer\",\"data\":{\"col\":12}}]",
  "shortcuts": [
   {
    "doctype": "Workspace Shortcut",
@@ -18,13 +18,13 @@
   },
   {
    "doctype": "Workspace Shortcut",
-   "label": "COI Awaiting Signed Copy",
+   "label": "COI Awaiting Employee",
    "type": "DocType",
    "doc_view": "List",
    "color": "Blue",
    "link_to": "Employee",
    "format": "{} Awaiting",
-   "stats_filter": "[[\"Employee\", \"custom_coi_status\", \"=\", \"Sent\"]]"
+   "stats_filter": "[[\"Employee\",\"custom_coi_status\",\"in\",[\"Sent\",\"Draft\",\"Sent Back\",\"Link Expired\"]]]"
   },
   {
    "doctype": "Workspace Shortcut",
@@ -139,11 +139,62 @@
    "doc_view": "",
    "color": "Grey",
    "link_to": "Employee Leave Balance Summary"
+  },
+  {
+   "doctype": "Workspace Shortcut",
+   "label": "COI Declarations",
+   "type": "DocType",
+   "doc_view": "List",
+   "color": "Blue",
+   "link_to": "COI Declaration"
+  },
+  {
+   "doctype": "Workspace Shortcut",
+   "label": "COI Declaration Register",
+   "type": "Report",
+   "doc_view": "",
+   "color": "Grey",
+   "link_to": "HR - COI - Declaration Register"
+  },
+  {
+   "doctype": "Workspace Shortcut",
+   "label": "COI Declared Relationships",
+   "type": "Report",
+   "doc_view": "",
+   "color": "Grey",
+   "link_to": "HR - COI - Declared Relationships"
   }
  ],
  "links": [],
- "charts": [],
- "number_cards": [],
+ "charts": [
+  {
+   "doctype": "Workspace Chart",
+   "chart_name": "COI Declarations by Status",
+   "label": "COI Declarations by Status"
+  }
+ ],
+ "number_cards": [
+  {
+   "doctype": "Workspace Number Card",
+   "number_card_name": "COI Pending",
+   "label": "COI Pending"
+  },
+  {
+   "doctype": "Workspace Number Card",
+   "number_card_name": "COI Links Expired",
+   "label": "COI Links Expired"
+  },
+  {
+   "doctype": "Workspace Number Card",
+   "number_card_name": "COI Submitted",
+   "label": "COI Submitted"
+  },
+  {
+   "doctype": "Workspace Number Card",
+   "number_card_name": "COI Potential Conflicts",
+   "label": "COI Potential Conflicts"
+  }
+ ],
  "quick_lists": [],
  "custom_blocks": [],
  "roles": [
@@ -171,5 +222,5 @@
  "standard": 1,
  "is_hidden": 0,
  "for_user": "",
- "modified": "2026-11-25 12:00:00.000000"
+ "modified": "2026-12-02 12:00:00.000000"
 }

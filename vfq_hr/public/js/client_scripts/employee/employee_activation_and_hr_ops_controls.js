@@ -37,11 +37,21 @@ frappe.ui.form.on("Employee", {
     }
     if (frm.doc.status === "Active" && !frm.is_new() && (isOps || isHRM)) {
       const coi = frm.doc.custom_coi_status;
+      const decl = frm.doc.custom_coi_declaration;
+      const expires = frm.doc.custom_coi_link_expires_on ? frappe.datetime.str_to_user(frm.doc.custom_coi_link_expires_on) : "";
       frm.dashboard.clear_headline && frm.dashboard.clear_headline();
-      if (coi === "Sent") frm.dashboard.set_headline_alert(__("COI form sent to {0} on {1}. Waiting for the signed copy by reply.", [frm.doc.custom_coi_sent_to, frappe.datetime.str_to_user(frm.doc.custom_coi_trigger_date)]), "blue");
-      if (coi === "Sending Failed") frm.dashboard.set_headline_alert(__("COI email not sent: {0}", [frm.doc.custom_coi_note || ""]), "red");
-      if (coi !== "Received") {
-        frm.add_custom_button(coi === "Sent" || coi === "Sending Failed" ? __("Resend COI Form") : __("Send COI Form"), () => {
+      const headlines = {
+        "Sent": [__("COI form link sent to {0}; valid until {1}. Waiting for the employee to fill it in.", [frm.doc.custom_coi_sent_to || "", expires]), "blue"],
+        "Draft": [__("The employee has saved a COI draft but not submitted it yet (link valid until {0}).", [expires]), "blue"],
+        "Sent Back": [__("COI declaration sent back to the employee for correction (link valid until {0}).", [expires]), "orange"],
+        "Link Expired": [__("The COI link has expired without a submission. Use COI > Resend COI Form to issue a new 2-day link."), "orange"],
+        "Sending Failed": [__("COI email not sent: {0}", [frm.doc.custom_coi_note || ""]), "red"],
+      };
+      if (headlines[coi]) frm.dashboard.set_headline_alert(headlines[coi][0], headlines[coi][1]);
+      if (decl) frm.add_custom_button(__("View COI Declaration"), () => frappe.set_route("Form", "COI Declaration", decl), __("COI"));
+      if (!["Submitted", "Received"].includes(coi)) {
+        const resend = ["Sent", "Sending Failed", "Draft", "Sent Back", "Link Expired"].includes(coi);
+        frm.add_custom_button(resend ? __("Resend COI Form") : __("Send COI Form"), () => {
           frappe.call({ method: "send_coi_form", args: { employee: frm.doc.name }, freeze: true })
             .then(r => { const m = r.message || {}; frappe.show_alert({ message: m.note || m.status, indicator: m.status === "Sent" ? "green" : "orange" }, 10); frm.reload_doc(); });
         }, __("COI"));

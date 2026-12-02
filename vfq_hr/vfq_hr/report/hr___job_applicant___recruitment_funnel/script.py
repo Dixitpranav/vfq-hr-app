@@ -83,8 +83,8 @@ for a in apps:
     am[a.name] = a
 hist = history("Job Applicant", list(am.keys()), "custom_recruitment_status", am)
 LV = {"Open": 0, "Interview Scheduled": 1, "Shortlisted": 2, "Approved to onboard": 3, "Onboarded": 4}
-GB = {"Job Opening": "job_title", "Department": "custom_department", "Function": "custom_function", "Source": "source", "Role Classification": "custom_role_classification", "Hiring Manager": "custom_hiring_manager"}
-GL = {"Job Opening": "Job Opening", "Department": "Department", "Function": "Function", "Source": "Job Applicant Source", "Role Classification": "Designation", "Hiring Manager": "Employee"}
+GB = {"Job Opening": "job_title", "Department": "custom_department", "Function": "custom_function", "Source": "source", "Position Title": "custom_role_classification", "Hiring Manager": "custom_hiring_manager"}
+GL = {"Job Opening": "Job Opening", "Department": "Department", "Function": "Function", "Source": "Job Applicant Source", "Position Title": "Position", "Hiring Manager": "Employee"}
 gb = f.get("group_by") or "Job Opening"
 g = {}
 for a in apps:

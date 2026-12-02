@@ -124,7 +124,7 @@ if gb == "Applicant (Detail)":
         columns.append(C(s[0], s[1] + " (Days)", "Int", None, 150))
     data = columns, det
 else:
-    key = {"Department": "dept", "Role Classification": "role"}[gb]
+    key = {"Department": "dept", "Position Title": "role"}[gb]
     g = {}
     for r in det:
         g.setdefault(r.get(key) or "Not Set", []).append(r)

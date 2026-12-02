@@ -26,23 +26,6 @@
   "method": "after_insert"
  },
  {
-  "name": "Employee - Send COI Form",
-  "file": "employee_send_coi_form.py",
-  "type": "API",
-  "header_lines": 4,
-  "api_method": "send_coi_form",
-  "allow_guest": 0
- },
- {
-  "name": "Employee - Send COI on Activation",
-  "file": "employee_send_coi_on_activation.py",
-  "type": "DocType Event",
-  "header_lines": 4,
-  "doctype": "Employee",
-  "event": "After Save",
-  "method": "on_update"
- },
- {
   "name": "Employee - Official Email Required for Active",
   "file": "employee_official_email_required_for_active.py",
   "type": "DocType Event",
@@ -1335,5 +1318,77 @@
   "doctype": "Leave Application",
   "event": "Before Save",
   "method": "validate"
+ },
+ {
+  "name": "Job Requisition - Release Commitment on Cancellation (Submitted)",
+  "file": "job_requisition_release_commitment_on_cancellation.py",
+  "type": "DocType Event",
+  "header_lines": 4,
+  "doctype": "Job Requisition",
+  "event": "After Save (Submitted Document)",
+  "method": "on_update_after_submit"
+ },
+ {
+  "name": "Job Requisition - Release Commitment on Cancellation (Cancel)",
+  "file": "job_requisition_release_commitment_on_cancellation.py",
+  "type": "DocType Event",
+  "header_lines": 4,
+  "doctype": "Job Requisition",
+  "event": "After Cancel",
+  "method": "on_cancel"
+ },
+ {
+  "name": "Compute Job Opening Closing SLA Days (Submitted)",
+  "file": "compute_job_opening_closing_sla_days.py",
+  "type": "DocType Event",
+  "header_lines": 4,
+  "doctype": "Job Opening",
+  "event": "Before Save (Submitted Document)",
+  "method": "before_update_after_submit"
+ },
+ {
+  "name": "Employee Exit - Lock After Submission for Employee (Submitted)",
+  "file": "employee_exit_lock_after_submission_for_employee.py",
+  "type": "DocType Event",
+  "header_lines": 4,
+  "doctype": "Employee Exit",
+  "event": "Before Save (Submitted Document)",
+  "method": "before_update_after_submit"
+ },
+ {
+  "name": "Employee Exit - Field Ownership Guard (Submitted)",
+  "file": "employee_exit_field_ownership_guard.py",
+  "type": "DocType Event",
+  "header_lines": 4,
+  "doctype": "Employee Exit",
+  "event": "Before Save (Submitted Document)",
+  "method": "before_update_after_submit"
+ },
+ {
+  "name": "Employee Exit - Set Notification Recipients (Submitted)",
+  "file": "employee_exit_set_notification_recipients.py",
+  "type": "DocType Event",
+  "header_lines": 4,
+  "doctype": "Employee Exit",
+  "event": "Before Save (Submitted Document)",
+  "method": "before_update_after_submit"
+ },
+ {
+  "name": "Process Employee Exit on Approval (Submitted)",
+  "file": "process_employee_exit_on_approval.py",
+  "type": "DocType Event",
+  "header_lines": 4,
+  "doctype": "Employee Exit",
+  "event": "Before Save (Submitted Document)",
+  "method": "before_update_after_submit"
+ },
+ {
+  "name": "Employee Exit - Reopen Position on Close (Submitted)",
+  "file": "employee_exit_reopen_position_on_close.py",
+  "type": "DocType Event",
+  "header_lines": 4,
+  "doctype": "Employee Exit",
+  "event": "After Save (Submitted Document)",
+  "method": "on_update_after_submit"
  }
 ]

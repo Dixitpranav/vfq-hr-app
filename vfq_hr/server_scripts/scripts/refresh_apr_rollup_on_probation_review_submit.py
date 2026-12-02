@@ -3,7 +3,8 @@
 # Runs with the same variables as a Frappe Server Script (see vfq_hr/runner.py).
 
 if doc.employee:
-    apr_names = frappe.get_all("Annual Performance Review", filters={"employee": doc.employee}, pluck="name")
+    # Finalized (submitted) annual reviews are locked; only open ones are refreshed.
+    apr_names = frappe.get_all("Annual Performance Review", filters={"employee": doc.employee, "docstatus": 0}, pluck="name")
     for apr_name in apr_names:
         apr = frappe.get_doc("Annual Performance Review", apr_name)
         apr.save(ignore_permissions=True)

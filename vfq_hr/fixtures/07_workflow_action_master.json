@@ -173,5 +173,12 @@
   "idx": 0,
   "workflow_action_name": "Submit Resignation",
   "doctype": "Workflow Action Master"
+ },
+ {
+  "name": "Cancel",
+  "docstatus": 0,
+  "idx": 26,
+  "workflow_action_name": "Cancel",
+  "doctype": "Workflow Action Master"
  }
 ]

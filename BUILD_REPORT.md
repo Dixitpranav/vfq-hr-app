@@ -1,5 +1,91 @@
 # VFQ HR build report
 
+## 16.0.22 (2 Dec 2026): organisation masters (Function, Department, Position)
+
+The lists live in `setup/seed_data` (`function.json`, `department.json`, `position.json`), are seeded
+insert-only on install and can be changed later from HR > Organisation Masters.
+
+- **Function**: Administrative Directorate, CBU, CEO Directorate, COO Directorate, COPS, EBU, Finance
+  Directorate, Legal, Regulatory, Retail, Technology Directorate (per company).
+- **Sub Function retired**: no longer mandatory and hidden everywhere (Workforce Plan, Job Requisition roles,
+  Job Opening, Job Applicant, CXO approvals, Employee, Department). Department / Sub-Department carry the
+  detail instead. Department is now shown on Employee and Job Opening.
+- **Department / Sub-Department** (from "Dept & Sub Dept.pdf"): 10 departments with 37 sub-departments, all
+  linked to Technology Directorate. A sub-department with the same name as its department is called
+  "<name> - General" (e.g. "Rollout - General"), because department names must be unique per company.
+- **Position**: new master (57 standard titles: Developer, Cloud Architect, Manager, ...). Every field titled
+  Position Title now links to it: Workforce Plan positions, Job Requisition roles, Job Opening, Job Applicant,
+  CXO Hiring Approval applicants and Employee. Each Position is mirrored to a Designation of the same name,
+  and the hidden Designation fields follow Position Title, so Frappe HR keeps working. Reports show
+  "Position Title" linked to Position.
+- **Existing records**, by patch `org_masters_functions_departments_positions` (code in `vfq_hr/masters.py`):
+  - Old departments that clearly match a listed one are merged into it, and every record follows. Matches
+    are spelling variants such as "Network-RAN", and the renames Technology-CRM / Technology-Sales → CRM &
+    Sales Domain and Design - Digital Services → Design & Delivery.
+  - Other old departments are deleted when unused, or disabled when records still use them (kept on those
+    records, hidden from selection).
+  - Functions not in the list are removed from Sub Function fields, then deleted or disabled.
+  - Positions already used on records but not in the list are added as disabled Positions. Existing records
+    are unchanged.
+  - Re-run after editing the seed files: `bench --site <site> execute vfq_hr.masters.sync_org_masters`.
+    It also removes departments and functions that are not in the files.
+
+## 16.0.21 (2 Dec 2026): COI declaration is an online form
+
+The paper COI form (email attachment, signed copy returned by reply) is replaced by an online form at
+`/coi` with the same layout and questions. Every answer is stored in the new **COI Declaration** doctype
+(child tables for the relatives, related businesses, Ooredoo relatives, former colleagues and referrers).
+
+- **Sending**: on activation (or Employee > COI > Send / Resend COI Form) a declaration is created with
+  name, function/department and position taken from the Employee, and a personal link valid for **2 days**
+  is emailed. The employee must be logged in as themselves to open it. Each resend issues a new 2-day link;
+  saved draft answers are kept.
+- **Employee**: Save as Draft any number of times; Submit needs every answer, the declaration tick and a
+  drawn signature (date stamped automatically). After submitting, the declaration is locked and a PDF in the
+  paper-form layout is filed on it (Home/COI). The employee can later start an updated declaration; the
+  previous one becomes Superseded (history kept).
+- **ESS**: a ToDo is assigned to the employee (closed on submit) and the Employee Self Service workspace has
+  a "My COI Declaration" card (status, link, PDF download).
+- **HR**: HR Manager can Send Back a submitted declaration for correction, with a reason that is emailed.
+  An hourly job marks expired links, sets the Employee COI Status to Link Expired and alerts HR Ops.
+- **Confidential**: only HR Manager, HR Ops, HR User, CHRO and Head of OD & Total Rewards can read COI
+  Declarations (System Manager full). The employee never gets desk access; the /coi endpoints check that the
+  logged-in user is the declaration's employee. The link token is stored only as a hash. The Employee COI
+  fields moved to permission level 3 (HR roles only).
+- **Linkage**: Employee gets COI Declaration and COI Link Expires On; COI Status adds Draft, Link Expired,
+  Sent Back and Submitted. COI Form (PDF) and Submitted On are filled on submit.
+- **Analytics**: reports "HR - COI - Declaration Register" (one row per declaration, every answer and the
+  potential-conflict flag) and "HR - COI - Declared Relationships" (one row per declared person, with degree
+  of relation); number cards COI Pending / Links Expired / Submitted / Potential Conflicts and the chart
+  "COI Declarations by Status" on the HR Operations workspace. A potential conflict (YES to Q3 to Q6) is
+  flagged only; no alert is sent.
+- Old flow: server scripts "Employee - Send COI Form" and "Employee - Send COI on Activation" removed.
+  Reply capture and Record Signed COI still work for employees sent the paper form before this version.
+  Patch `coi_online_form_email_template` replaces the email template if it still has the old reply wording.
+- Print format "COI Declaration" renders the same paper layout from the desk.
+
+## 16.0.20 (2 Dec 2026): flow documents are submitted and locked at final approval
+
+| Document | Submitted at | Still changeable after submit |
+|---|---|---|
+| Job Requisition (now submittable) | Approved | Status / Completed On / Time to Fill (set when its Job Opening closes). HR Manager can **Cancel** it (workflow action), which releases the budget commitment; blocked while a submitted Job Opening is linked |
+| Job Opening (now submittable) | **Save & Share with vendor** (confidential openings: Submit) | Only closing: Status → Closed, Closes On / Closed On, Closing SLA. Only HR; a closed opening cannot be reopened (amend instead) |
+| Probation Extension (now submittable) | Approved or Rejected | – |
+| Mid-Year Review | Completed (was a draft before, so it never reached the Annual Review rollup) | – |
+| Annual Performance Review | Finalized | – |
+| Employee Exit (now submittable) | Approved or Rejected | Exit formalities (activities, notes, rehire eligible, signed acceptance) until **Exit Closed**; then locked |
+| Leave Application | Rejected is now submitted too (Approved already was) | – |
+
+Workforce Plan, CXO Hiring Approval and Probation Review were already submitted at final approval.
+
+- A Job Opening needs a submitted Job Requisition, and a Job Applicant a submitted Job Opening.
+- Submit / Cancel / Amend added for the roles that take the final step (e.g. Employee on Mid-Year Review
+  for "Acknowledge", Reporting Manager on Employee Exit for "Reject").
+- HRMS logic that only runs on draft saves (closing a Job Opening marks its requisition Filled) and the exit
+  close logic (employee becomes Left, position released) now also run for the submitted documents.
+- Patch `submit_finalised_flow_documents` gives existing records the docstatus of their workflow state.
+- Job Applicant is not submittable: HR keeps updating it after onboarding (joining date etc.).
+
 ## 16.0.1 (26 Nov 2026): COI onboarding
 
 - Official Email (VFQ) is mandatory to make any employee Active; its domain must contain the keyword in

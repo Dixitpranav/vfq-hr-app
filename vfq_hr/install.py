@@ -22,6 +22,7 @@ SEED_ORDER = [
 	("Employment Type", "employment_type.json"),
 	("Job Applicant Source", "job_applicant_source.json"),
 	("Designation", "designation.json"),
+	("Position", "position.json"),
 	("Exit Reason", "exit_reason.json"),
 	("KRA Category", "kra_category.json"),
 	("Leave Type", "leave_type.json"),

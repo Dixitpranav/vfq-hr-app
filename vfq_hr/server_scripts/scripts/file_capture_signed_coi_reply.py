@@ -5,13 +5,14 @@
 if doc.attached_to_doctype == "Communication" and doc.attached_to_name and not doc.is_folder:
     c = frappe.db.get_value("Communication", doc.attached_to_name, ["reference_doctype", "reference_name", "sent_or_received", "subject"], as_dict=True)
     if c and c.sent_or_received == "Received" and c.reference_doctype == "Employee" and c.reference_name:
-        emp = frappe.db.get_value("Employee", c.reference_name, ["name", "employee_name", "custom_coi_trigger_date", "custom_coi_status"], as_dict=True)
+        emp = frappe.db.get_value("Employee", c.reference_name, ["name", "employee_name", "custom_coi_trigger_date", "custom_coi_status", "custom_coi_declaration"], as_dict=True)
         subj = (c.subject or "").lower()
         fname = doc.file_name or ""
         ext = fname.split(".")[-1].lower() if "." in fname else ""
         allowed = ext in ("pdf", "doc", "docx", "jpg", "jpeg", "png", "heic", "tif", "tiff")
         tiny_image = ext in ("jpg", "jpeg", "png") and (doc.file_size or 0) < 15000
-        if emp and allowed and not tiny_image and ("conflict of interest" in subj or "coi" in subj or emp.custom_coi_status in ("Sent", "Sending Failed")):
+        # Employees sent the online COI form (custom_coi_declaration set) are tracked there, not by email reply.
+        if emp and not emp.custom_coi_declaration and allowed and not tiny_image and ("conflict of interest" in subj or "coi" in subj or emp.custom_coi_status in ("Sent", "Sending Failed")):
             trig = str(emp.custom_coi_trigger_date or frappe.utils.today())
             base = (emp.employee_name or emp.name) + "_" + emp.name + "_COI_" + trig
             n = frappe.db.count("File", {"attached_to_doctype": "Employee", "attached_to_name": emp.name, "file_name": ["like", base + "%"]})

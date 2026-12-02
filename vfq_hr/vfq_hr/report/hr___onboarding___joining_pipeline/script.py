@@ -95,7 +95,7 @@ for x in allv:
 offers = kp["Approved to onboard"] + kp["Backed-Off"] + kp["Onboarded"]
 summary = [{"value": kp["Approved to onboard"], "label": "Awaiting Joining", "datatype": "Int", "indicator": "Blue"}, {"value": kp["Onboarded"], "label": "Joined", "datatype": "Int", "indicator": "Green"},
     {"value": kp["Backed-Off"], "label": "Backed-Off", "datatype": "Int", "indicator": "Red"}, {"value": round(kp["Onboarded"] * 100.0 / offers, 1) if offers else 0, "label": "Offer-to-Join %", "datatype": "Percent"}]
-columns = [C("ja", "Job Applicant", "Link", "Job Applicant", 170), C("name", "Applicant", "Data", None, 150), C("jo", "Job Opening", "Link", "Job Opening", 160), C("role", "Role Classification", "Link", "Designation", 150), C("dept", "Department", "Link", "Department", 140), C("hm", "Hiring Manager", "Link", "Employee", 140),
+columns = [C("ja", "Job Applicant", "Link", "Job Applicant", 170), C("name", "Applicant", "Data", None, 150), C("jo", "Job Opening", "Link", "Job Opening", 160), C("role", "Position Title", "Link", "Position", 150), C("dept", "Department", "Link", "Department", 140), C("hm", "Hiring Manager", "Link", "Employee", 140),
     C("et", "Employment Type", "Data", None, 120), C("ht", "Hiring Type", "Data", None, 100), C("status", "Status", "Data", None, 150), C("cxo", "CXO Approval Status", "Data", None, 140), C("jd", "Planned Joining Date", "Date", None, 130), C("jm", "Joining Month", "Data", None, 110),
     C("dtj", "Days to Join", "Int", None, 100), C("flag", "Alert", "Data", None, 160), C("np", "Notice Period", "Data", None, 110), C("sal", "Agreed Salary (USD)", "Currency", None, 140), C("emp", "Employee", "Link", "Employee", 130)]
 data = columns, rows, None, None, summary

@@ -7,10 +7,11 @@ frappe.ui.form.on('Job Opening', {
             frm.set_intro(__('This opening has been shared with the vendor. It is locked and cannot be changed.'), 'blue');
             return;
         }
+        // Sharing with the vendor submits the Job Opening; after that it is locked (it can only be closed).
+        // A confidential opening stays internal and is submitted with the standard Submit button.
         var confidential = frm.doc.custom_confidential_hiring;
-        var needs_date = !frm.is_new() && !confidential && frm.doc.status !== 'Closed';
-        frm.set_df_property('custom_vendor_push_date', 'reqd', needs_date ? 1 : 0);
-        if (!frm.is_new() && !confidential && frm.doc.status === 'Open') {
+        frm.set_df_property('custom_vendor_push_date', 'reqd', 0);
+        if (!frm.is_new() && frm.doc.docstatus === 0 && !confidential && frm.doc.status === 'Open') {
             frm.add_custom_button(__('Save & Share with vendor'), function() {
                 var d = new frappe.ui.Dialog({
                     title: __('Share role with vendor'),
@@ -19,7 +20,7 @@ frappe.ui.form.on('Job Opening', {
                     primary_action: function(values) {
                         d.hide();
                         frm.set_value('custom_vendor_push_date', values.share_date);
-                        frm.save();
+                        frm.savesubmit();
                     }
                 });
                 d.show();

@@ -1,0 +1,71 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ _("Conflict of Interest Declaration") }}{% endblock %}
+
+{% block style %}
+<link rel="stylesheet" href="/assets/vfq_hr/css/coi_form.css?v={{ app_version }}">
+{% endblock %}
+
+{% block page_content %}
+<div class="coi-page" id="coi-page"
+	data-token="{{ (token or '') | e }}"
+	data-state="{{ state }}"
+	data-status="{{ decl.status if decl else '' }}"
+	data-name="{{ decl.name if decl else '' }}">
+
+{%- if state == "form" and decl -%}
+
+	{%- if decl.status == "Sent Back" and sent_back_reason %}
+	<div class="coi-banner warn"><b>{{ _("HR has sent your declaration back for correction:") }}</b> {{ sent_back_reason | e }}</div>
+	{%- elif decl.status == "Submitted" %}
+	<div class="coi-banner ok">
+		{{ _("Submitted on {0}. This declaration is locked.").format(submitted_str) }}
+		{%- if decl.declaration_pdf %}
+		<a class="coi-btn" href="/api/method/vfq_hr.coi.download_declaration?name={{ decl.name }}">{{ _("Download PDF") }}</a>
+		{%- endif %}
+		<button type="button" class="coi-btn" data-action="update">{{ _("Submit an updated declaration") }}</button>
+	</div>
+	{%- elif editable %}
+	<div class="coi-banner">
+		{{ _("Please answer every question. You can Save as Draft and come back later; this link is valid until {0}.").format(expires_str) }}
+	</div>
+	{%- endif %}
+
+	{% include "vfq_hr/templates/coi/coi_form.html" %}
+
+	{%- if editable %}
+	<div class="coi-actions">
+		<span class="coi-saved" data-saved>{% if last_saved_str %}{{ _("Last saved {0}").format(last_saved_str) }}{% endif %}</span>
+		<button type="button" class="coi-btn" data-action="draft">{{ _("Save as Draft") }}</button>
+		<button type="button" class="coi-btn primary" data-action="submit">{{ _("Submit") }}</button>
+	</div>
+	{%- endif %}
+
+{%- else -%}
+	<div class="coi-message">
+	{%- if state == "expired" %}
+		<h2>{{ _("This link has expired") }}</h2>
+		<p>{{ _("Your answers saved as draft are kept. Open the form again to continue; a new link will be issued.") }}</p>
+		<p><a class="coi-btn primary" href="/coi">{{ _("Open my COI form") }}</a></p>
+	{%- elif state == "replaced" %}
+		<h2>{{ _("A newer link has been issued") }}</h2>
+		<p>{{ _("This link was replaced by a newer one. Your answers saved as draft are kept.") }}</p>
+		<p><a class="coi-btn primary" href="/coi">{{ _("Open my COI form") }}</a></p>
+	{%- elif state == "not_yours" %}
+		<h2>{{ _("This form belongs to another employee") }}</h2>
+		<p>{{ _("You are logged in as {0}. Log out and log in with your own account to open your COI form.").format(frappe.session.user) }}</p>
+	{%- elif state == "no_employee" %}
+		<h2>{{ _("No employee record") }}</h2>
+		<p>{{ _("Your user is not linked to an employee record. Please contact HR.") }}</p>
+	{%- else %}
+		<h2>{{ _("No COI declaration yet") }}</h2>
+		<p>{{ _("HR has not sent you the Conflict of Interest form yet.") }}</p>
+	{%- endif %}
+	</div>
+{%- endif %}
+</div>
+{% endblock %}
+
+{% block script %}
+<script src="/assets/vfq_hr/js/coi_form.js?v={{ app_version }}"></script>
+{% endblock %}

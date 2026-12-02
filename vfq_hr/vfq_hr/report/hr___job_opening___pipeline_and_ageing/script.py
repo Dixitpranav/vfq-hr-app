@@ -99,7 +99,7 @@ for o in ops:
     for s in STS:
         row["s_" + s.lower().replace(" ", "_").replace("-", "_")] = c.get(s, 0)
     rows.append(row)
-columns = [C("jo", "Job Opening", "Link", "Job Opening", 170), C("title", "Job Title", "Data", None, 170), C("role", "Role Classification", "Link", "Designation", 150), C("dept", "Department", "Link", "Department", 150), C("jr", "Job Requisition", "Link", "Job Requisition", 160),
+columns = [C("jo", "Job Opening", "Link", "Job Opening", 170), C("title", "Job Title", "Data", None, 170), C("role", "Position Title", "Link", "Position", 150), C("dept", "Department", "Link", "Department", 150), C("jr", "Job Requisition", "Link", "Job Requisition", 160),
     C("status", "Status", "Data", None, 80), C("posted_on", "Posted On", "Date", None, 100), C("closes_on", "Closes On", "Date", None, 100), C("days_open", "Days Open", "Int", None, 90), C("overdue", "Past Closing Date", "Data", None, 110),
     C("vac", "Vacancies", "Int", None, 90), C("total", "Applicants", "Int", None, 90)]
 for s in STS:

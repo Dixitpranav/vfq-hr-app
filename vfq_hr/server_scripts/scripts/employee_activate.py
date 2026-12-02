@@ -22,6 +22,6 @@ doc.save()
 # A new login gets the employee roles so the person can apply for leave and raise an exit.
 vfq_grant_employee_roles(frappe.db.get_value("Employee", doc.name, "user_id"))
 
-# The COI form is emailed by "Employee - Send COI on Activation" (After Save).
+# The COI form link is emailed by vfq_hr.coi.on_employee_update (Employee on_update).
 coi = frappe.db.get_value("Employee", doc.name, ["custom_coi_status", "custom_coi_note", "user_id"], as_dict=True) or {}
 frappe.response["message"] = {"status": doc.custom_activation_status, "coi_status": coi.get("custom_coi_status"), "coi_note": coi.get("custom_coi_note"), "user_id": coi.get("user_id")}

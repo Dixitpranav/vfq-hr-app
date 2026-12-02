@@ -1,5 +1,11 @@
 [
  {
+  "function_name": "Administrative Directorate",
+  "parent_function": null,
+  "is_group": 1,
+  "disabled": 0
+ },
+ {
   "function_name": "CBU",
   "parent_function": null,
   "is_group": 1,
@@ -57,12 +63,6 @@
   "function_name": "Technology Directorate",
   "parent_function": null,
   "is_group": 1,
-  "disabled": 0
- },
- {
-  "function_name": "Product Development",
-  "parent_function": "Technology Directorate",
-  "is_group": 0,
   "disabled": 0
  }
 ]

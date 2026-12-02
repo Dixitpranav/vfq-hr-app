@@ -1,0 +1,18 @@
+[
+ {
+  "name": "My COI Declaration",
+  "docstatus": 0,
+  "idx": 0,
+  "html": "<div class=\"coi-card\"><div><h5>Conflict of Interest Declaration <span class=\"coi-pill\" data-pill></span></h5><p data-text>Loading...</p></div><div data-actions></div></div>",
+  "script": "const el = (s) => root_element.querySelector(s);\nconst pill = el(\"[data-pill]\"), text = el(\"[data-text]\"), actions = el(\"[data-actions]\");\nconst button = (label, href, primary) => '<a class=\"btn btn-sm ' + (primary ? 'btn-primary' : 'btn-default') + '\" href=\"' + href + '\">' + frappe.utils.escape_html(label) + '</a> ';\nfrappe.call(\"vfq_hr.coi.my_coi_status\").then((r) => {\n  const m = r.message || {};\n  const set = (label, cls, msg, btns) => { pill.textContent = label; pill.className = \"coi-pill \" + cls; text.textContent = msg; actions.innerHTML = btns || \"\"; };\n  if (!m.status) return set(__(\"Not required\"), \"\", __(\"HR has not sent you a COI form.\"), \"\");\n  if (m.status === \"Received\") return set(__(\"Received\"), \"done\", __(\"Your signed COI form is on file with HR.\"), \"\");\n  if (m.status === \"Submitted\") return set(__(\"Submitted\"), \"done\", __(\"Submitted on {0}.\", [m.submitted_on]),\n    button(__(\"View\"), \"/coi\", false) + (m.has_pdf ? button(__(\"Download PDF\"), \"/api/method/vfq_hr.coi.download_declaration?name=\" + encodeURIComponent(m.name), false) : \"\"));\n  if (m.status === \"Sent Back\") return set(__(\"Sent back\"), \"back\", __(\"HR asked for a correction: {0}\", [m.sent_back_reason || \"\"]), button(__(\"Correct my declaration\"), \"/coi\", true));\n  const msg = m.expired ? __(\"Your link expired. Open the form to get a new link; your draft is kept.\") : __(\"Please complete and submit it by {0}.\", [m.link_expires_on]);\n  set(m.status === \"Draft\" ? __(\"Draft saved\") : __(\"To do\"), \"todo\", msg, button(m.status === \"Draft\" ? __(\"Continue my declaration\") : __(\"Fill in my declaration\"), \"/coi\", true));\n});",
+  "style": ".coi-card{border:1px solid var(--border-color);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--card-bg)}\n.coi-card h5{margin:0 0 4px;font-size:15px;font-weight:600;color:var(--heading-color)}\n.coi-card p{margin:0;color:var(--text-muted);font-size:13px}\n.coi-pill{display:inline-block;font-size:11px;font-weight:600;border-radius:10px;padding:2px 8px;margin-left:6px;vertical-align:1px}\n.coi-pill.todo{background:var(--bg-orange);color:var(--text-on-orange)}\n.coi-pill.done{background:var(--bg-green);color:var(--text-on-green)}\n.coi-pill.back{background:var(--bg-red);color:var(--text-on-red)}\n.coi-card a.btn{white-space:nowrap}",
+  "private": 0,
+  "doctype": "Custom HTML Block",
+  "roles": [
+   {
+    "role": "Employee",
+    "doctype": "Has Role"
+   }
+  ]
+ }
+]
