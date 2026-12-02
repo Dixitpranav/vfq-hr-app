@@ -147,7 +147,7 @@ permission_query_conditions = {
 # Keep the short API names the forms already call (e.g. frappe.call("activate_employee")).
 override_whitelisted_methods = {
  "activate_employee": "vfq_hr.api.activate_employee",
- "send_coi_form": "vfq_hr.api.send_coi_form",
+ "send_coi_form": "vfq_hr.coi.send_coi_form",
  "bulk_create_performance_reviews": "vfq_hr.api.bulk_create_performance_reviews",
  "get_review_access": "vfq_hr.api.get_review_access",
  "get_my_resignation_defaults": "vfq_hr.api.get_my_resignation_defaults",
@@ -160,7 +160,13 @@ override_whitelisted_methods = {
  "fetch_existing_cost_for_role": "vfq_hr.api.fetch_existing_cost_for_role"
 }
 
+# Jinja helpers (COI Declaration print format renders the paper-form layout).
+jinja = {"methods": ["vfq_hr.coi.coi_form_html"]}
+
 scheduler_events = {
+ "hourly": [
+  "vfq_hr.coi.process_expired_links"
+ ],
  "daily": [
   "vfq_hr.scheduled.job_job_applicant_refresh_ageing_daily",
   "vfq_hr.scheduled.job_job_opening_close_expired_shared_openings"
@@ -371,7 +377,9 @@ fixtures = [
      "Employee-custom_budget_line",
      "Employee-custom_budget_plan",
      "Employee-custom_coi_column",
+     "Employee-custom_coi_declaration",
      "Employee-custom_coi_form",
+     "Employee-custom_coi_link_expires_on",
      "Employee-custom_coi_note",
      "Employee-custom_coi_received_on",
      "Employee-custom_coi_section",
@@ -503,6 +511,7 @@ fixtures = [
      "Job Applicant-custom_variable_pay_value",
      "Job Applicant-custom_vendor",
      "Job Applicant-custom_vf_feedback",
+     "Job Opening-amended_from",
      "Job Opening-custom_budget_line",
      "Job Opening-custom_budget_plan",
      "Job Opening-custom_closing_sla_days",
@@ -539,6 +548,7 @@ fixtures = [
      "Job Requisition Role-custom_variable_pay_type",
      "Job Requisition Role-custom_variable_pay_value",
      "Job Requisition Role-role_code",
+     "Job Requisition-amended_from",
      "Job Requisition-custom_annual_budget_impact",
      "Job Requisition-custom_annual_budget_impact_qar",
      "Job Requisition-custom_approved_budget",
@@ -831,6 +841,8 @@ fixtures = [
      "Job Applicant-status-hidden",
      "Job Applicant-status-reqd",
      "Job Applicant-upper_range-hidden",
+     "Job Opening-closed_on-allow_on_submit",
+     "Job Opening-closes_on-allow_on_submit",
      "Job Opening-closes_on-fetch_from",
      "Job Opening-closes_on-reqd",
      "Job Opening-column_break_20-hidden",
@@ -858,12 +870,14 @@ fixtures = [
      "Job Opening-lower_range-precision",
      "Job Opening-lower_range-read_only",
      "Job Opening-main-field_order",
+     "Job Opening-main-is_submittable",
      "Job Opening-planned_vacancies-read_only",
      "Job Opening-publish-hidden",
      "Job Opening-publish_salary_range-hidden",
      "Job Opening-route-hidden",
      "Job Opening-salary_per-hidden",
      "Job Opening-section_break_6-hidden",
+     "Job Opening-status-allow_on_submit",
      "Job Opening-status-hidden",
      "Job Opening-status-options",
      "Job Opening-upper_range-label",
@@ -877,6 +891,7 @@ fixtures = [
      "Job Requisition Role-business_critical_info-read_only_depends_on",
      "Job Requisition Role-cost_impact_begins-reqd",
      "Job Requisition Role-custom_function-reqd",
+     "Job Requisition Role-custom_sub_function-hidden",
      "Job Requisition Role-custom_sub_function-reqd",
      "Job Requisition Role-designation-hidden",
      "Job Requisition Role-designation-reqd",
@@ -896,6 +911,7 @@ fixtures = [
      "Job Requisition Role-scope-read_only_depends_on",
      "Job Requisition Role-vendor-reqd",
      "Job Requisition-company-read_only",
+     "Job Requisition-completed_on-allow_on_submit",
      "Job Requisition-department-hidden",
      "Job Requisition-department-ignore_user_permissions",
      "Job Requisition-description-hidden",
@@ -907,6 +923,7 @@ fixtures = [
      "Job Requisition-expected_compensation-read_only",
      "Job Requisition-expected_compensation-reqd",
      "Job Requisition-main-field_order",
+     "Job Requisition-main-is_submittable",
      "Job Requisition-main-show_title_field_in_link",
      "Job Requisition-main-title_field",
      "Job Requisition-no_of_positions-insert_after",
@@ -916,6 +933,8 @@ fixtures = [
      "Job Requisition-reason_for_requesting-hidden",
      "Job Requisition-requested_by-label",
      "Job Requisition-requested_by_dept-ignore_user_permissions",
+     "Job Requisition-status-allow_on_submit",
+     "Job Requisition-time_to_fill-allow_on_submit",
      "Job Requisition-time_to_fill-hidden",
      "Leave Application-color-hidden",
      "Leave Application-letter_head-hidden",
@@ -939,6 +958,7 @@ fixtures = [
      "Probation Review-reports_to-ignore_user_permissions",
      "Probation Review-reviewer-ignore_user_permissions",
      "Supplier-main-field_order",
+     "Workforce Plan Position-custom_sub_function-hidden",
      "Workforce Plan Position-custom_sub_function-reqd",
      "Workforce Plan Position-fetch_existing_cost_btn-depends_on",
      "Workforce Plan Position-function-reqd",
@@ -954,6 +974,7 @@ fixtures = [
      "Workforce Plan-consumed_budget-options",
      "Workforce Plan-custom_function-reqd",
      "Workforce Plan-custom_last_posted_consumed_budget-options",
+     "Workforce Plan-custom_sub_function-hidden",
      "Workforce Plan-custom_sub_function-reqd",
      "Workforce Plan-remaining_budget-options",
      "Workforce Plan-total_budget_impact-options"
@@ -1056,6 +1077,7 @@ fixtures = [
      "Approved",
      "Approved to onboard",
      "Backed-Off",
+     "Cancelled",
      "Completed",
      "Draft",
      "Employee Acknowledgement",
@@ -1096,6 +1118,7 @@ fixtures = [
      "Approve & Forward to HR",
      "Back Off",
      "CXO Approved - Ready to Onboard",
+     "Cancel",
      "Close Exit",
      "Discuss with Employee",
      "Finalize",
@@ -1274,6 +1297,7 @@ fixtures = [
     "name",
     "in",
     [
+     "COI Declarations by Status",
      "CXO Approval - Avg Days by Stage",
      "Hiring by Source",
      "Recruitment Funnel",
@@ -1292,6 +1316,10 @@ fixtures = [
     [
      "Applicants In Process",
      "Awaiting Joining",
+     "COI Links Expired",
+     "COI Pending",
+     "COI Potential Conflicts",
+     "COI Submitted",
      "CXO Approvals Pending",
      "Open Job Openings",
      "Workforce Plans Pending Approval"
@@ -1310,6 +1338,18 @@ fixtures = [
     ]
    ]
   ]
+ },
+ {
+  "dt": "Custom HTML Block",
+  "filters": [
+   [
+    "name",
+    "in",
+    [
+     "My COI Declaration"
+    ]
+   ]
+  ]
  }
 ]
 
@@ -1324,3 +1364,31 @@ _emp["before_validate"] = ([_bv] if isinstance(_bv, str) else list(_bv or [])) +
 # v16: holidays come from Holiday List Assignment; keep it in step with the employee's list.
 _ou = _emp.get("on_update")
 _emp["on_update"] = ([_ou] if isinstance(_ou, str) else list(_ou or [])) + ["vfq_hr.employee_defaults.sync_holiday_list_assignment"]
+
+
+# Submitted documents (see vfq_hr/submission.py): Job Requisition, Job Opening, Probation Extension,
+# Mid-Year Review, Annual Performance Review and Employee Exit are submitted at final approval and locked.
+def _add_doc_event(doctype, event, method):
+	ev = doc_events.setdefault(doctype, {})
+	cur = ev.get(event)
+	ev[event] = ([cur] if isinstance(cur, str) else list(cur or [])) + [method]
+
+
+_RUN = "vfq_hr.runner.run_doc_event"
+_SUB = "vfq_hr.submission."
+for _dt, _event, _method in (
+	("Job Requisition", "before_update_after_submit", _SUB + "job_requisition_before_update_after_submit"),
+	("Job Requisition", "on_update_after_submit", _RUN),
+	("Job Requisition", "before_cancel", _SUB + "job_requisition_before_cancel"),
+	("Job Requisition", "on_cancel", _RUN),
+	("Job Opening", "validate", _SUB + "job_opening_validate"),
+	("Job Opening", "before_update_after_submit", _SUB + "job_opening_before_update_after_submit"),
+	("Job Opening", "before_update_after_submit", _RUN),
+	("Job Opening", "on_update_after_submit", _SUB + "job_opening_on_update_after_submit"),
+	("Job Applicant", "validate", _SUB + "job_applicant_validate"),
+	("Employee Exit", "before_update_after_submit", _SUB + "employee_exit_before_update_after_submit"),
+	("Employee Exit", "before_update_after_submit", _RUN),
+	("Employee Exit", "on_update_after_submit", _RUN),
+	("Employee", "on_update", "vfq_hr.coi.on_employee_update"),
+):
+	_add_doc_event(_dt, _event, _method)

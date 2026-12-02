@@ -1,0 +1,344 @@
+[
+ {
+  "name": "Accountant",
+  "doctype": "Position",
+  "position_name": "Accountant",
+  "disabled": 0
+ },
+ {
+  "name": "Administrative Assistant",
+  "doctype": "Position",
+  "position_name": "Administrative Assistant",
+  "disabled": 0
+ },
+ {
+  "name": "Administrative Officer",
+  "doctype": "Position",
+  "position_name": "Administrative Officer",
+  "disabled": 0
+ },
+ {
+  "name": "Analyst",
+  "doctype": "Position",
+  "position_name": "Analyst",
+  "disabled": 0
+ },
+ {
+  "name": "Android Developer",
+  "doctype": "Position",
+  "position_name": "Android Developer",
+  "disabled": 0
+ },
+ {
+  "name": "Associate",
+  "doctype": "Position",
+  "position_name": "Associate",
+  "disabled": 0
+ },
+ {
+  "name": "Business Analyst",
+  "doctype": "Position",
+  "position_name": "Business Analyst",
+  "disabled": 0
+ },
+ {
+  "name": "Business Development Manager",
+  "doctype": "Position",
+  "position_name": "Business Development Manager",
+  "disabled": 0
+ },
+ {
+  "name": "Chief Administrative Officer",
+  "doctype": "Position",
+  "position_name": "Chief Administrative Officer",
+  "disabled": 0
+ },
+ {
+  "name": "Chief Executive Officer",
+  "doctype": "Position",
+  "position_name": "Chief Executive Officer",
+  "disabled": 0
+ },
+ {
+  "name": "Chief Financial Officer",
+  "doctype": "Position",
+  "position_name": "Chief Financial Officer",
+  "disabled": 0
+ },
+ {
+  "name": "Chief Human Resources Officer",
+  "doctype": "Position",
+  "position_name": "Chief Human Resources Officer",
+  "disabled": 0
+ },
+ {
+  "name": "Chief Operating Officer",
+  "doctype": "Position",
+  "position_name": "Chief Operating Officer",
+  "disabled": 0
+ },
+ {
+  "name": "Chief Technology Officer",
+  "doctype": "Position",
+  "position_name": "Chief Technology Officer",
+  "disabled": 0
+ },
+ {
+  "name": "Cloud Architect",
+  "doctype": "Position",
+  "position_name": "Cloud Architect",
+  "disabled": 0
+ },
+ {
+  "name": "Cloud Engineer",
+  "doctype": "Position",
+  "position_name": "Cloud Engineer",
+  "disabled": 0
+ },
+ {
+  "name": "Consultant",
+  "doctype": "Position",
+  "position_name": "Consultant",
+  "disabled": 0
+ },
+ {
+  "name": "Customer Service Representative",
+  "doctype": "Position",
+  "position_name": "Customer Service Representative",
+  "disabled": 0
+ },
+ {
+  "name": "Data Analyst",
+  "doctype": "Position",
+  "position_name": "Data Analyst",
+  "disabled": 0
+ },
+ {
+  "name": "Data Engineer",
+  "doctype": "Position",
+  "position_name": "Data Engineer",
+  "disabled": 0
+ },
+ {
+  "name": "Data Scientist",
+  "doctype": "Position",
+  "position_name": "Data Scientist",
+  "disabled": 0
+ },
+ {
+  "name": "Database Administrator",
+  "doctype": "Position",
+  "position_name": "Database Administrator",
+  "disabled": 0
+ },
+ {
+  "name": "Designer",
+  "doctype": "Position",
+  "position_name": "Designer",
+  "disabled": 0
+ },
+ {
+  "name": "Developer",
+  "doctype": "Position",
+  "position_name": "Developer",
+  "disabled": 0
+ },
+ {
+  "name": "DevOps Engineer",
+  "doctype": "Position",
+  "position_name": "DevOps Engineer",
+  "disabled": 0
+ },
+ {
+  "name": "Director",
+  "doctype": "Position",
+  "position_name": "Director",
+  "disabled": 0
+ },
+ {
+  "name": "Engineer",
+  "doctype": "Position",
+  "position_name": "Engineer",
+  "disabled": 0
+ },
+ {
+  "name": "Executive Assistant",
+  "doctype": "Position",
+  "position_name": "Executive Assistant",
+  "disabled": 0
+ },
+ {
+  "name": "Finance Manager",
+  "doctype": "Position",
+  "position_name": "Finance Manager",
+  "disabled": 0
+ },
+ {
+  "name": "Functional Consultant",
+  "doctype": "Position",
+  "position_name": "Functional Consultant",
+  "disabled": 0
+ },
+ {
+  "name": "Head of Department",
+  "doctype": "Position",
+  "position_name": "Head of Department",
+  "disabled": 0
+ },
+ {
+  "name": "HR Executive",
+  "doctype": "Position",
+  "position_name": "HR Executive",
+  "disabled": 0
+ },
+ {
+  "name": "HR Manager",
+  "doctype": "Position",
+  "position_name": "HR Manager",
+  "disabled": 0
+ },
+ {
+  "name": "Intern",
+  "doctype": "Position",
+  "position_name": "Intern",
+  "disabled": 0
+ },
+ {
+  "name": "iOS Developer",
+  "doctype": "Position",
+  "position_name": "iOS Developer",
+  "disabled": 0
+ },
+ {
+  "name": "IT Support Engineer",
+  "doctype": "Position",
+  "position_name": "IT Support Engineer",
+  "disabled": 0
+ },
+ {
+  "name": "Legal Counsel",
+  "doctype": "Position",
+  "position_name": "Legal Counsel",
+  "disabled": 0
+ },
+ {
+  "name": "Manager",
+  "doctype": "Position",
+  "position_name": "Manager",
+  "disabled": 0
+ },
+ {
+  "name": "Marketing Manager",
+  "doctype": "Position",
+  "position_name": "Marketing Manager",
+  "disabled": 0
+ },
+ {
+  "name": "Marketing Specialist",
+  "doctype": "Position",
+  "position_name": "Marketing Specialist",
+  "disabled": 0
+ },
+ {
+  "name": "Network Engineer",
+  "doctype": "Position",
+  "position_name": "Network Engineer",
+  "disabled": 0
+ },
+ {
+  "name": "Officer",
+  "doctype": "Position",
+  "position_name": "Officer",
+  "disabled": 0
+ },
+ {
+  "name": "Product Manager",
+  "doctype": "Position",
+  "position_name": "Product Manager",
+  "disabled": 0
+ },
+ {
+  "name": "Project Manager",
+  "doctype": "Position",
+  "position_name": "Project Manager",
+  "disabled": 0
+ },
+ {
+  "name": "QA Engineer",
+  "doctype": "Position",
+  "position_name": "QA Engineer",
+  "disabled": 0
+ },
+ {
+  "name": "Sales Representative",
+  "doctype": "Position",
+  "position_name": "Sales Representative",
+  "disabled": 0
+ },
+ {
+  "name": "Security Analyst",
+  "doctype": "Position",
+  "position_name": "Security Analyst",
+  "disabled": 0
+ },
+ {
+  "name": "Senior Manager",
+  "doctype": "Position",
+  "position_name": "Senior Manager",
+  "disabled": 0
+ },
+ {
+  "name": "Software Developer",
+  "doctype": "Position",
+  "position_name": "Software Developer",
+  "disabled": 0
+ },
+ {
+  "name": "Solution Architect",
+  "doctype": "Position",
+  "position_name": "Solution Architect",
+  "disabled": 0
+ },
+ {
+  "name": "Specialist",
+  "doctype": "Position",
+  "position_name": "Specialist",
+  "disabled": 0
+ },
+ {
+  "name": "Supervisor",
+  "doctype": "Position",
+  "position_name": "Supervisor",
+  "disabled": 0
+ },
+ {
+  "name": "System Administrator",
+  "doctype": "Position",
+  "position_name": "System Administrator",
+  "disabled": 0
+ },
+ {
+  "name": "Team Lead",
+  "doctype": "Position",
+  "position_name": "Team Lead",
+  "disabled": 0
+ },
+ {
+  "name": "Technical Lead",
+  "doctype": "Position",
+  "position_name": "Technical Lead",
+  "disabled": 0
+ },
+ {
+  "name": "UI/UX Designer",
+  "doctype": "Position",
+  "position_name": "UI/UX Designer",
+  "disabled": 0
+ },
+ {
+  "name": "Vice President",
+  "doctype": "Position",
+  "position_name": "Vice President",
+  "disabled": 0
+ }
+]

@@ -52,6 +52,9 @@ def run():
 			miss("Property Setter", f"{p['doc_type']}.{p['field_name']}.{p['property']}")
 		elif str(val) != str(p["value"]):
 			diff("Property Setter", f"{p['doc_type']}.{p['field_name']}.{p['property']}", p["value"], val)
+	for dt in m.get("submittable", []):
+		if frappe.db.exists("DocType", dt) and not frappe.get_meta(dt).is_submittable:
+			diff("Submittable", dt, 1, 0)
 	for r in m["roles"]:
 		if not frappe.db.exists("Role", r):
 			miss("Role", r)

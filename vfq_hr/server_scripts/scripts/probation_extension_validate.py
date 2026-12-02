@@ -10,7 +10,7 @@ if not (doc.reason or "").strip():
     frappe.throw("Enter the reason for the extension.", title="Reason Required")
 if frappe.db.get_value("Employee", doc.employee, "status") != "Active":
     frappe.throw("Probation can only be extended for an Active employee.", title="Employee Not Active")
-used = frappe.db.count("Probation Extension", {"employee": doc.employee, "workflow_state": ["in", ["Pending HR Approval", "Approved"]], "name": ["!=", doc.name or ""]})
+used = frappe.db.count("Probation Extension", {"employee": doc.employee, "workflow_state": ["in", ["Pending HR Approval", "Approved"]], "docstatus": ["!=", 2], "name": ["!=", doc.name or ""]})
 if used >= 2:
     frappe.throw("This employee has already used 2 probation extensions, which is the maximum.", title="Extension Limit Reached")
 doc.extension_number = used + 1

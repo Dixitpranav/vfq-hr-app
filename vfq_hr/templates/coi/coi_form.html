@@ -1,0 +1,136 @@
+{#- Conflict of Interest Declaration Form, laid out like the paper form.
+    Used editable on /coi (vfq_hr/www/coi.html) and read-only in the PDF / print format.
+    Context: d (COI Declaration), editable, company_label, columns, relation_options, signed_date -#}
+
+{%- macro yn(d, field, editable) -%}
+<span class="coi-yn-group" data-yn="{{ field }}">
+{%- for opt in ["Yes", "No"] -%}
+	{%- set on = d.get(field) == opt -%}
+	{%- if editable -%}
+	<label class="coi-yn"><input type="radio" name="{{ field }}" value="{{ opt }}"{% if on %} checked{% endif %}><span class="coi-box"></span>{{ opt | upper }}</label>
+	{%- else -%}
+	<span class="coi-yn"><span class="coi-box{% if on %} coi-on{% endif %}">{% if on %}&#10004;{% endif %}</span>{{ opt | upper }}</span>
+	{%- endif -%}
+{%- endfor -%}
+</span>
+{%- endmacro -%}
+
+{%- macro cell(row, col, editable, options) -%}
+	{%- set value = (row.get(col.field) if row else "") or "" -%}
+	{%- if editable and col.field == "relation_type" -%}
+	<select data-col="{{ col.field }}"><option value=""></option>{% for o in options %}<option value="{{ o }}"{% if o == value %} selected{% endif %}>{{ _(o) }}</option>{% endfor %}</select>
+	{%- elif editable -%}
+	<input type="{{ 'email' if col.field == 'email_address' else 'text' }}" data-col="{{ col.field }}" value="{{ value | e }}" maxlength="140">
+	{%- else -%}
+	{{ value | e }}
+	{%- endif -%}
+{%- endmacro -%}
+
+{%- macro grid(d, table, cols, editable, options) -%}
+{%- set rows = d.get(table) or [] -%}
+<table class="coi-grid" data-table="{{ table }}">
+	<thead><tr>{% for c in cols %}<th style="width:{{ c.width }}">{{ c.label }}</th>{% endfor %}{% if editable %}<th class="coi-x"></th>{% endif %}</tr></thead>
+	<tbody>
+	{%- for r in rows %}
+		<tr>{% for c in cols %}<td>{{ cell(r, c, editable, options) }}</td>{% endfor %}{% if editable %}<td class="coi-x"><button type="button" class="coi-del" title="{{ _('Remove row') }}">&times;</button></td>{% endif %}</tr>
+	{%- endfor %}
+	{%- for i in range(2 - rows | length if rows | length < 2 else 0) %}
+		<tr>{% for c in cols %}<td>{{ cell(None, c, editable, options) }}</td>{% endfor %}{% if editable %}<td class="coi-x"><button type="button" class="coi-del" title="{{ _('Remove row') }}">&times;</button></td>{% endif %}</tr>
+	{%- endfor %}
+	</tbody>
+</table>
+{%- if editable %}<button type="button" class="coi-add" data-add="{{ table }}">+ {{ _("Add row") }}</button>{% endif %}
+{%- endmacro -%}
+
+<div class="coi-sheet{% if editable %} coi-editable{% endif %}">
+	<h1 class="coi-title">CONFLICT OF INTEREST DECLARATION FORM</h1>
+	<table class="coi-frame">
+		<tr><td colspan="2" class="coi-head"><b>Full name as per passport:</b> <span class="coi-val">{{ (d.full_name or "") | e }}</span></td></tr>
+		<tr>
+			<td class="coi-head" style="width:54%"><b>Function/Department :</b> <span class="coi-val">{{ (d.function_department or "") | e }}</span></td>
+			<td class="coi-head"><b>Offered Position :</b> <span class="coi-val">{{ (d.offered_position or "") | e }}</span></td>
+		</tr>
+		<tr>
+			<td class="coi-q" data-q="1">
+				<div>1.&nbsp; Is your spouse/fiancé in Qatar? {{ yn(d, "spouse_in_qatar", editable) }}</div>
+				<div class="coi-sub" data-follow="spouse_in_qatar" data-when="No">If <b>NO</b>, are you planning to bring your spouse/ fiancé to Qatar? {{ yn(d, "spouse_planning_to_bring", editable) }}</div>
+			</td>
+			<td class="coi-note"><b><i>Note:</i></b><br><i>a spouse is defined as husband or wife, and fiancé is defined as a person engaged to be married</i></td>
+		</tr>
+		<tr><td colspan="2" class="coi-q" data-q="2">
+			<div>2.&nbsp; Do you have any children? {{ yn(d, "has_children", editable) }}</div>
+			<div class="coi-sub" data-follow="has_children" data-when="Yes">If <b>YES</b>, are you planning to bring your children to Qatar? {{ yn(d, "bring_children", editable) }}</div>
+		</td></tr>
+		<tr><td colspan="2" class="coi-q" data-q="3">
+			<div>3.&nbsp; Do you currently have any first-degree* or other relatives** employed by Vodafone Qatar, its subsidiaries, vendors or partner companies, or has a Vodafone email address?</div>
+			<div class="coi-indent">{{ yn(d, "has_vodafone_relatives", editable) }}</div>
+			<div class="coi-table-wrap" data-follow="has_vodafone_relatives" data-when="Yes">
+				<div class="coi-ifyes">If <b>YES</b>, please provide the details;</div>
+				{{ grid(d, "vodafone_relatives", columns.vodafone_relatives, editable, relation_options.vodafone_relatives) }}
+			</div>
+		</td></tr>
+		<tr><td colspan="2" class="coi-q" data-q="4">
+			<div>4.&nbsp; Do you, or any first-degree relatives* or other relatives** manage a business/company which provides services to Vodafone Qatar or its subsidiaries? {{ yn(d, "has_related_business", editable) }}</div>
+			<div class="coi-table-wrap" data-follow="has_related_business" data-when="Yes">
+				<div class="coi-ifyes">If <b>YES</b>, please provide the details;</div>
+				{{ grid(d, "related_businesses", columns.related_businesses, editable, relation_options.related_businesses) }}
+			</div>
+		</td></tr>
+		<tr><td colspan="2" class="coi-q" data-q="5">
+			<div>5.&nbsp; Do you have any first-degree relatives* or other relatives** employed with Ooredoo Qatar? {{ yn(d, "has_ooredoo_relatives", editable) }}</div>
+			<div class="coi-table-wrap" data-follow="has_ooredoo_relatives" data-when="Yes">
+				<div class="coi-ifyes">If <b>YES</b>, please provide the details;</div>
+				{{ grid(d, "ooredoo_relatives", columns.ooredoo_relatives, editable, relation_options.ooredoo_relatives) }}
+			</div>
+		</td></tr>
+		<tr><td colspan="2" class="coi-q" data-q="6">
+			<div>6.&nbsp; At {{ company_label }}, will you be working with any colleagues whom you used to work with in your previous places of employment within the last five (5) years? {{ yn(d, "has_former_colleagues", editable) }}</div>
+			<div class="coi-table-wrap" data-follow="has_former_colleagues" data-when="Yes">
+				<div class="coi-ifyes">If <b>YES</b>, please provide the details.</div>
+				{{ grid(d, "former_colleagues", columns.former_colleagues, editable, []) }}
+			</div>
+		</td></tr>
+		<tr><td colspan="2" class="coi-q" data-q="7">
+			<div>7.&nbsp; Please indicate how you became aware of this job opportunity:</div>
+			<div class="coi-line">
+				{%- if editable -%}
+				<input type="text" data-field="job_awareness" value="{{ (d.job_awareness or '') | e }}" maxlength="500">
+				{%- else -%}
+				{{ (d.job_awareness or "") | e }}
+				{%- endif -%}
+			</div>
+			<div class="coi-ifyes">If you were referred or recommended by an existing employee, please provide their details below:</div>
+			{{ grid(d, "referred_by", columns.referred_by, editable, []) }}
+		</td></tr>
+	</table>
+	<div class="coi-foot"><span>C2 General</span><span class="coi-pageno">Page 1 of 2</span></div>
+
+	<div class="coi-page-break"></div>
+	<h1 class="coi-title coi-print-only">CONFLICT OF INTEREST DECLARATION FORM</h1>
+	<table class="coi-frame">
+		<tr><td colspan="2" class="coi-notes">
+			<b>Note:</b><br>
+			*A first-degree relative is defined as one’s offspring (son or daughter), sibling (brother or sister) or parent (mother or father); the same definition applies for stepfamilies including stepchildren, stepparents and stepsiblings.<br>
+			**Other relatives are defined as cousin, father-in-Law, mother-in-law, son-in-law, daughter-in-law, brother-in-Law, sister-in-law, uncle, aunt, nephew, niece, grandfather, grandmother and grandchild.)
+			<p class="coi-declare">I hereby declare that the information provided above are true and correct, and I undertake to inform my Line Manager or HR of any changes therein. I understand that withholding information or providing false or misleading statements may result in disciplinary action by {{ company_label }}, and I accept responsibility for any such actions.</p>
+			{%- if editable %}
+			<label class="coi-accept"><input type="checkbox" data-field="declaration_accepted"{% if d.declaration_accepted %} checked{% endif %}> {{ _("I confirm the declaration above") }}</label>
+			{%- endif %}
+		</td></tr>
+		<tr>
+			<td class="coi-sign" style="width:62%"><b>Candidate Signature :</b>
+				{%- if editable %}
+				<div class="coi-sigpad">
+					<canvas data-signature width="520" height="130"{% if d.signature %} data-existing="{{ d.signature }}"{% endif %}></canvas>
+					<button type="button" class="coi-sig-clear">{{ _("Clear") }}</button>
+					<div class="coi-sig-hint">{{ _("Sign here with your mouse or finger") }}</div>
+				</div>
+				{%- elif d.signature %}
+				<img class="coi-sig-img" src="{{ d.signature }}" alt="signature">
+				{%- endif %}
+			</td>
+			<td class="coi-sign"><b>Date :</b> <span class="coi-val">{{ signed_date }}</span></td>
+		</tr>
+	</table>
+	<div class="coi-foot"><span>C2 General</span><span class="coi-pageno">Page 2 of 2</span></div>
+</div>

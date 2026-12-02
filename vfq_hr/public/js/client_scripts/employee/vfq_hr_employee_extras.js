@@ -8,6 +8,8 @@ frappe.ui.form.on("Employee", {
 			frappe.session.user === "Administrator" ||
 			["System Manager", "HR Ops", "HR Ops - VFQ Email", "HR Manager"].some((r) => roles.includes(r));
 		if (!can || frm.is_new() || frm.doc.status !== "Active") return;
+		// Employees sent the online COI form (vfq_hr/coi.py) submit it on /coi; this is only for the old paper flow.
+		if (frm.doc.custom_coi_declaration) return;
 		if (!["Sent", "Sending Failed", "Not Sent", "", null, undefined].includes(frm.doc.custom_coi_status)) return;
 		frm.add_custom_button(
 			__("Record Signed COI"),

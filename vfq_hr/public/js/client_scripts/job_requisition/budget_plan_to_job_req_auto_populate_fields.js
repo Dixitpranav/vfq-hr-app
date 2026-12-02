@@ -1,12 +1,12 @@
 // Client Script: Budget plan to Job req auto populate fields (Job Requisition, Form)
 frappe.ui.form.on("Job Requisition", {
     refresh(frm) {
-        // Scope the Designation picker on each Roles row to only the positions
+        // Scope the Position Title picker on each Roles row to only the positions
         // listed in the selected Workforce Plan, so users can't even pick an
         // out-of-plan position from the UI (server-side check backs this up --
         // see Server Script "Restrict Job Requisition Roles to Workforce Plan
         // Positions").
-        frm.set_query("designation", "custom_roles", function () {
+        frm.set_query("role_classification", "custom_roles", function () {
             if (frm.doc.custom_budget_plan && frm.__wp_allowed_designations && frm.__wp_allowed_designations.length) {
                 return { filters: { name: ["in", frm.__wp_allowed_designations] } };
             }
@@ -14,7 +14,7 @@ frappe.ui.form.on("Job Requisition", {
         });
         if (frm.doc.custom_budget_plan && !frm.__wp_allowed_designations) {
             frappe.db.get_doc("Workforce Plan", frm.doc.custom_budget_plan).then(doc => {
-                frm.__wp_allowed_designations = (doc.positions || []).map(p => p.position).filter(Boolean);
+                frm.__wp_allowed_designations = (doc.positions || []).map(p => p.role_classification || p.position).filter(Boolean);
             });
         }
     },
@@ -46,7 +46,7 @@ frappe.ui.form.on("Job Requisition", {
 
             // Cache the allowed-designations list for the Designation query filter
             // above (refresh handler), so it reflects the newly chosen plan right away.
-            frm.__wp_allowed_designations = (doc.positions || []).map(p => p.position).filter(Boolean);
+            frm.__wp_allowed_designations = (doc.positions || []).map(p => p.role_classification || p.position).filter(Boolean);
 
             // Push the Workforce Plan's positions into the Job Requisition Role
             // child table, one row per position, REPLACING whatever rows are

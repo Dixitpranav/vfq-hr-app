@@ -3,7 +3,7 @@
 # Runs with the same variables as a Frappe Server Script (see vfq_hr/runner.py).
 
 if doc.job_requisition:
-    filters = {"job_requisition": doc.job_requisition, "name": ["!=", doc.name or ""]}
+    filters = {"job_requisition": doc.job_requisition, "name": ["!=", doc.name or ""], "docstatus": ["!=", 2]}
     if doc.custom_role_code:
         filters["custom_role_code"] = doc.custom_role_code
     else:

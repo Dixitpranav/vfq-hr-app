@@ -14,11 +14,17 @@
  "hide_custom": 0,
  "public": 1,
  "is_hidden": 0,
- "content": "[{\"id\": \"b0o12kwh\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Raise and Track</b></span>\", \"col\": 12}}, {\"id\": \"b1hcdkj4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Raise Resignation\", \"col\": 3}}, {\"id\": \"b2tpcmll\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"My Resignations\", \"col\": 3}}, {\"id\": \"b3nue6va\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Frappe HR Mobile App\", \"col\": 3}}, {\"id\": \"b4btou77\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b5786d5n\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Leave and Attendance</b></span>\", \"col\": 12}}, {\"id\": \"b6j5e8na\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Apply for Leave\", \"col\": 3}}, {\"id\": \"b70t1q34\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"My Leave Applications\", \"col\": 3}}, {\"id\": \"b8oabv5a\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Leave Allocation\", \"col\": 3}}, {\"id\": \"b903ci33\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Attendance\", \"col\": 3}}, {\"id\": \"b10pqy2l4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Attendance Request\", \"col\": 3}}, {\"id\": \"b11b2zxwm\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"b12qfc6ib\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Reviews and Probation</b></span>\", \"col\": 12}}, {\"id\": \"b13j40f93\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Probation Review\", \"col\": 3}}, {\"id\": \"b1448sr4l\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Mid-Year Review\", \"col\": 3}}, {\"id\": \"b15eozno4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Annual Performance Review\", \"col\": 3}}, {\"id\": \"b16feh8sk\", \"type\": \"spacer\", \"data\": {\"col\": 12}}]",
+ "content": "[{\"id\":\"bcoi01\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>My Tasks</b></span>\",\"col\":12}},{\"id\":\"bcoi02\",\"type\":\"custom_block\",\"data\":{\"custom_block_name\":\"My COI Declaration\",\"col\":12}},{\"id\":\"bcoi03\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"b0o12kwh\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Raise and Track</b></span>\",\"col\":12}},{\"id\":\"b1hcdkj4\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Raise Resignation\",\"col\":3}},{\"id\":\"b2tpcmll\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"My Resignations\",\"col\":3}},{\"id\":\"b3nue6va\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Frappe HR Mobile App\",\"col\":3}},{\"id\":\"b4btou77\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"b5786d5n\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Leave and Attendance</b></span>\",\"col\":12}},{\"id\":\"b6j5e8na\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Apply for Leave\",\"col\":3}},{\"id\":\"b70t1q34\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"My Leave Applications\",\"col\":3}},{\"id\":\"b8oabv5a\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Leave Allocation\",\"col\":3}},{\"id\":\"b903ci33\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Attendance\",\"col\":3}},{\"id\":\"b10pqy2l4\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Attendance Request\",\"col\":3}},{\"id\":\"b11b2zxwm\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"b12qfc6ib\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Reviews and Probation</b></span>\",\"col\":12}},{\"id\":\"b13j40f93\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Probation Review\",\"col\":3}},{\"id\":\"b1448sr4l\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Mid-Year Review\",\"col\":3}},{\"id\":\"b15eozno4\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Annual Performance Review\",\"col\":3}},{\"id\":\"b16feh8sk\",\"type\":\"spacer\",\"data\":{\"col\":12}}]",
  "doctype": "Workspace",
  "number_cards": [],
  "links": [],
- "custom_blocks": [],
+ "custom_blocks": [
+  {
+   "doctype": "Workspace Custom Block",
+   "custom_block_name": "My COI Declaration",
+   "label": "My COI Declaration"
+  }
+ ],
  "charts": [],
  "quick_lists": [],
  "roles": [
@@ -268,5 +274,5 @@
  ],
  "type": "Workspace",
  "standard": 1,
- "modified": "2026-11-25 12:00:00.000000"
+ "modified": "2026-12-02 12:00:00.000000"
 }

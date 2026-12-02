@@ -14,6 +14,12 @@
  "doctypes": [
   "Annual Performance Review",
   "Annual Review KRA Child",
+  "COI Declaration",
+  "COI Former Colleague",
+  "COI Ooredoo Relative",
+  "COI Referrer",
+  "COI Related Business",
+  "COI Vodafone Relative",
   "CXO Exceptional Approval",
   "CXO Hiring Approval",
   "CXO Hiring Approval Applicant",
@@ -34,6 +40,7 @@
   "Linked Probation Review",
   "Mid Year Review Goal",
   "Mid-Year Review",
+  "Position",
   "Probation Extension",
   "Probation Review",
   "Probation Review Goal",
@@ -41,6 +48,8 @@
   "Workforce Plan Position"
  ],
  "reports": [
+  "HR - COI - Declaration Register",
+  "HR - COI - Declared Relationships",
   "HR - CXO Approval - Approval TAT",
   "HR - CXO Approval - Exceptional Salary Cases",
   "HR - CXO Approval - Register",
@@ -2092,6 +2101,30 @@
    "fieldname": "custom_reports_to_name",
    "fieldtype": "Data",
    "options": null
+  },
+  {
+   "dt": "Job Requisition",
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "options": "Job Requisition"
+  },
+  {
+   "dt": "Job Opening",
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "options": "Job Opening"
+  },
+  {
+   "dt": "Employee",
+   "fieldname": "custom_coi_declaration",
+   "fieldtype": "Link",
+   "options": "COI Declaration"
+  },
+  {
+   "dt": "Employee",
+   "fieldname": "custom_coi_link_expires_on",
+   "fieldtype": "Datetime",
+   "options": null
   }
  ],
  "property_setters": [
@@ -2135,7 +2168,7 @@
    "doc_type": "Job Opening",
    "field_name": "department",
    "property": "hidden",
-   "value": "1"
+   "value": "0"
   },
   {
    "doc_type": "Job Opening",
@@ -2849,7 +2882,7 @@
    "doc_type": "Job Requisition",
    "field_name": null,
    "property": "field_order",
-   "value": "[\"custom_section_break_vhpzt\", \"naming_series\", \"custom_requisition_title\", \"custom_currency_code_usd\", \"custom_currency_code_qar\", \"custom_budget_plan\", \"custom_hiring_type\", \"custom_function\", \"custom_sub_function\", \"posting_date\", \"company\", \"department\", \"custom_column_break_nslqd\", \"requested_by\", \"requested_by_name\", \"workflow_state\", \"status\", \"expected_by\", \"requested_by_dept\", \"requested_by_designation\", \"custom_roles_section\", \"custom_roles\", \"custom_onboarded_employees\", \"custom_roles_section_end\", \"designation\", \"expected_compensation\", \"column_break_qkna\", \"column_break_4\", \"section_break_7\", \"completed_on\", \"column_break_15\", \"time_to_fill\", \"custom_job_opening\", \"column_break_10\", \"timelines_tab\", \"description\", \"custom_tab_4\", \"custom_budget_details\", \"custom_budgeted\", \"custom_budget_line\", \"no_of_positions\", \"custom_cost_center\", \"custom_current_cost_type\", \"custom_existing_cost_amount\", \"custom_cost_conversion_usd\", \"custom_approved_headcount\", \"custom_approved_budget\", \"custom_consumed_budget\", \"custom_consumed_headcount\", \"custom_remaining_budget\", \"custom_remaining_headcount\", \"custom_column_break_fpdba\", \"custom_annual_budget_impact\", \"custom_annual_budget_impact_qar\", \"custom_budget_variance_usd\", \"custom_headcount_variance\", \"custom_budget_consumed\", \"job_description_tab\", \"reason_for_requesting\", \"connections_tab\"]"
+   "value": "[\"custom_section_break_vhpzt\", \"naming_series\", \"custom_requisition_title\", \"custom_currency_code_usd\", \"custom_currency_code_qar\", \"custom_budget_plan\", \"custom_hiring_type\", \"custom_function\", \"custom_sub_function\", \"posting_date\", \"company\", \"department\", \"custom_column_break_nslqd\", \"requested_by\", \"requested_by_name\", \"workflow_state\", \"amended_from\", \"status\", \"expected_by\", \"requested_by_dept\", \"requested_by_designation\", \"custom_roles_section\", \"custom_roles\", \"custom_onboarded_employees\", \"custom_roles_section_end\", \"designation\", \"expected_compensation\", \"column_break_qkna\", \"column_break_4\", \"section_break_7\", \"completed_on\", \"column_break_15\", \"time_to_fill\", \"custom_job_opening\", \"column_break_10\", \"timelines_tab\", \"description\", \"custom_tab_4\", \"custom_budget_details\", \"custom_budgeted\", \"custom_budget_line\", \"no_of_positions\", \"custom_cost_center\", \"custom_current_cost_type\", \"custom_existing_cost_amount\", \"custom_cost_conversion_usd\", \"custom_approved_headcount\", \"custom_approved_budget\", \"custom_consumed_budget\", \"custom_consumed_headcount\", \"custom_remaining_budget\", \"custom_remaining_headcount\", \"custom_column_break_fpdba\", \"custom_annual_budget_impact\", \"custom_annual_budget_impact_qar\", \"custom_budget_variance_usd\", \"custom_headcount_variance\", \"custom_budget_consumed\", \"job_description_tab\", \"reason_for_requesting\", \"connections_tab\"]"
   },
   {
    "doc_type": "Employee",
@@ -3317,7 +3350,7 @@
    "doc_type": "Workforce Plan",
    "field_name": "custom_sub_function",
    "property": "reqd",
-   "value": "1"
+   "value": "0"
   },
   {
    "doc_type": "Workforce Plan Position",
@@ -3329,7 +3362,7 @@
    "doc_type": "Workforce Plan Position",
    "field_name": "custom_sub_function",
    "property": "reqd",
-   "value": "1"
+   "value": "0"
   },
   {
    "doc_type": "Job Requisition Role",
@@ -3341,7 +3374,7 @@
    "doc_type": "Job Requisition Role",
    "field_name": "custom_sub_function",
    "property": "reqd",
-   "value": "1"
+   "value": "0"
   },
   {
    "doc_type": "CXO Hiring Approval Applicant",
@@ -3839,7 +3872,7 @@
    "doc_type": "Employee",
    "field_name": "department",
    "property": "hidden",
-   "value": "1"
+   "value": "0"
   },
   {
    "doc_type": "Employee Exit",
@@ -3857,7 +3890,7 @@
    "doc_type": "Job Opening",
    "field_name": null,
    "property": "field_order",
-   "value": "[\"job_details_section\", \"job_opening_template\", \"job_title\", \"custom_role_classification\", \"custom_role_code\", \"designation\", \"custom_reports_to\", \"custom_experience_required\", \"custom_project\", \"lower_range\", \"upper_range\", \"custom_mid_range\", \"custom_variable_pay_type\", \"custom_variable_pay_basis\", \"custom_variable_pay_value\", \"column_break_5\", \"status\", \"posted_on\", \"closes_on\", \"closed_on\", \"custom_confidential_hiring\", \"custom_vendor\", \"custom_pushed_to_vendor\", \"custom_vendor_push_date\", \"custom_vendor_ageing_days\", \"custom_vendor_sla_days\", \"custom_closing_sla_days\", \"custom_sla_breached\", \"custom_vendor_assigned_since\", \"custom_vendor_history_section\", \"custom_vendor_history\", \"section_break_nngy\", \"company\", \"custom_function\", \"custom_sub_function\", \"department\", \"custom_cost_center\", \"column_break_dxpv\", \"employment_type\", \"location\", \"custom_country\", \"custom_budget_plan\", \"custom_onboarded_employees\", \"custom_budget_line\", \"references_section\", \"staffing_plan\", \"planned_vacancies\", \"job_requisition\", \"vacancies\", \"custom_column_break_qimtn\", \"currency\", \"section_break_6\", \"publish\", \"route\", \"publish_applications_received\", \"column_break_12\", \"job_application_route\", \"section_break_14\", \"description\", \"section_break_16\", \"custom_column_break_wl0p8\", \"column_break_20\", \"salary_per\", \"publish_salary_range\", \"custom_connections_tab\"]"
+   "value": "[\"job_details_section\", \"job_opening_template\", \"job_title\", \"custom_role_classification\", \"custom_role_code\", \"designation\", \"custom_reports_to\", \"custom_experience_required\", \"custom_project\", \"lower_range\", \"upper_range\", \"custom_mid_range\", \"custom_variable_pay_type\", \"custom_variable_pay_basis\", \"custom_variable_pay_value\", \"column_break_5\", \"status\", \"posted_on\", \"closes_on\", \"closed_on\", \"custom_confidential_hiring\", \"custom_vendor\", \"custom_pushed_to_vendor\", \"custom_vendor_push_date\", \"custom_vendor_ageing_days\", \"custom_vendor_sla_days\", \"custom_closing_sla_days\", \"custom_sla_breached\", \"custom_vendor_assigned_since\", \"custom_vendor_history_section\", \"custom_vendor_history\", \"section_break_nngy\", \"company\", \"custom_function\", \"custom_sub_function\", \"department\", \"custom_cost_center\", \"column_break_dxpv\", \"employment_type\", \"location\", \"custom_country\", \"custom_budget_plan\", \"custom_onboarded_employees\", \"custom_budget_line\", \"references_section\", \"staffing_plan\", \"planned_vacancies\", \"job_requisition\", \"amended_from\", \"vacancies\", \"custom_column_break_qimtn\", \"currency\", \"section_break_6\", \"publish\", \"route\", \"publish_applications_received\", \"column_break_12\", \"job_application_route\", \"section_break_14\", \"description\", \"section_break_16\", \"custom_column_break_wl0p8\", \"column_break_20\", \"salary_per\", \"publish_salary_range\", \"custom_connections_tab\"]"
   },
   {
    "doc_type": "CXO Hiring Approval",
@@ -3911,7 +3944,7 @@
    "doc_type": "Employee Exit",
    "field_name": null,
    "property": "field_order",
-   "value": "[\"custom_notify_employee_email\", \"custom_notify_manager_email\", \"custom_position_released\", \"workflow_state\", \"section_break_exit1\", \"employee\", \"employee_name\", \"designation\", \"column_break_1\", \"department\", \"date_of_joining\", \"custom_budget_plan\", \"custom_resignation_section\", \"exit_type\", \"custom_exit_reason\", \"exit_reason\", \"custom_resignation_cb\", \"notice_date\", \"custom_notice_period_days\", \"last_working_day\", \"custom_status_section\", \"offboarding_status\", \"custom_status_cb\", \"rehire_eligible\", \"custom_documents_section\", \"custom_signed_acknowledgement\", \"custom_documents_cb\", \"custom_signed_resignation\", \"custom_signed_acceptance\", \"custom_signoff_section\", \"custom_employee_signed_by\", \"custom_employee_signed_on\", \"custom_signoff_cb1\", \"custom_manager_signed_by\", \"custom_manager_signed_on\", \"custom_signoff_cb2\", \"custom_hr_signed_by\", \"custom_hr_signed_on\", \"section_break_approvals\", \"reports_to\", \"reports_to_email\", \"reports_to_name\", \"column_break_2\", \"hr_approver\", \"hr_approver_email\", \"section_break_formalities\", \"activities\", \"exit_interview_done\", \"exit_processed\", \"assets_returned\", \"access_revoked\", \"final_settlement_done\", \"section_break_notes\", \"exit_interview_notes\", \"knowledge_transfer_notes\"]"
+   "value": "[\"custom_notify_employee_email\", \"custom_notify_manager_email\", \"custom_position_released\", \"workflow_state\", \"section_break_exit1\", \"employee\", \"employee_name\", \"designation\", \"column_break_1\", \"department\", \"date_of_joining\", \"custom_budget_plan\", \"custom_resignation_section\", \"exit_type\", \"custom_exit_reason\", \"exit_reason\", \"custom_resignation_cb\", \"notice_date\", \"custom_notice_period_days\", \"last_working_day\", \"custom_status_section\", \"offboarding_status\", \"custom_status_cb\", \"rehire_eligible\", \"custom_documents_section\", \"custom_signed_acknowledgement\", \"custom_documents_cb\", \"custom_signed_resignation\", \"custom_signed_acceptance\", \"custom_signoff_section\", \"custom_employee_signed_by\", \"custom_employee_signed_on\", \"custom_signoff_cb1\", \"custom_manager_signed_by\", \"custom_manager_signed_on\", \"custom_signoff_cb2\", \"custom_hr_signed_by\", \"custom_hr_signed_on\", \"section_break_approvals\", \"reports_to\", \"reports_to_email\", \"reports_to_name\", \"column_break_2\", \"hr_approver\", \"hr_approver_email\", \"amended_from\", \"section_break_formalities\", \"activities\", \"exit_interview_done\", \"exit_processed\", \"assets_returned\", \"access_revoked\", \"final_settlement_done\", \"section_break_notes\", \"exit_interview_notes\", \"knowledge_transfer_notes\"]"
   },
   {
    "doc_type": "Employee Exit",
@@ -4008,6 +4041,72 @@
    "field_name": "last_working_day",
    "property": "mandatory_depends_on",
    "value": "eval:doc.workflow_state=='Pending HR Approval' && (frappe.user.has_role('HR Manager') || frappe.user.has_role('HR User') || frappe.user.has_role('System Manager'))"
+  },
+  {
+   "doc_type": "Job Requisition",
+   "field_name": null,
+   "property": "is_submittable",
+   "value": "1"
+  },
+  {
+   "doc_type": "Job Opening",
+   "field_name": null,
+   "property": "is_submittable",
+   "value": "1"
+  },
+  {
+   "doc_type": "Job Requisition",
+   "field_name": "status",
+   "property": "allow_on_submit",
+   "value": "1"
+  },
+  {
+   "doc_type": "Job Requisition",
+   "field_name": "completed_on",
+   "property": "allow_on_submit",
+   "value": "1"
+  },
+  {
+   "doc_type": "Job Requisition",
+   "field_name": "time_to_fill",
+   "property": "allow_on_submit",
+   "value": "1"
+  },
+  {
+   "doc_type": "Job Opening",
+   "field_name": "status",
+   "property": "allow_on_submit",
+   "value": "1"
+  },
+  {
+   "doc_type": "Job Opening",
+   "field_name": "closed_on",
+   "property": "allow_on_submit",
+   "value": "1"
+  },
+  {
+   "doc_type": "Job Opening",
+   "field_name": "closes_on",
+   "property": "allow_on_submit",
+   "value": "1"
+  },
+  {
+   "doc_type": "Workforce Plan",
+   "field_name": "custom_sub_function",
+   "property": "hidden",
+   "value": "1"
+  },
+  {
+   "doc_type": "Workforce Plan Position",
+   "field_name": "custom_sub_function",
+   "property": "hidden",
+   "value": "1"
+  },
+  {
+   "doc_type": "Job Requisition Role",
+   "field_name": "custom_sub_function",
+   "property": "hidden",
+   "value": "1"
   }
  ],
  "custom_docperm": [
@@ -5944,7 +6043,7 @@
    "read": 1,
    "write": 1,
    "create": 1,
-   "submit": 0
+   "submit": 1
   },
   {
    "parent": "Job Opening",
@@ -5962,7 +6061,7 @@
    "read": 1,
    "write": 1,
    "create": 1,
-   "submit": 0
+   "submit": 1
   },
   {
    "parent": "Job Requisition",
@@ -6007,7 +6106,7 @@
    "read": 1,
    "write": 1,
    "create": 1,
-   "submit": 0
+   "submit": 1
   },
   {
    "parent": "Job Requisition",
@@ -6052,7 +6151,7 @@
    "read": 1,
    "write": 1,
    "create": 1,
-   "submit": 0
+   "submit": 1
   },
   {
    "parent": "Job Applicant",
@@ -7195,7 +7294,7 @@
    "read": 1,
    "write": 1,
    "create": 1,
-   "submit": 0
+   "submit": 1
   },
   {
    "parent": "Employee Exit",
@@ -7213,7 +7312,7 @@
    "read": 1,
    "write": 1,
    "create": 1,
-   "submit": 0
+   "submit": 1
   },
   {
    "parent": "Employee Exit",
@@ -7231,7 +7330,7 @@
    "read": 1,
    "write": 1,
    "create": 1,
-   "submit": 0
+   "submit": 1
   },
   {
    "parent": "Employee",
@@ -7294,7 +7393,7 @@
    "read": 1,
    "write": 1,
    "create": 1,
-   "submit": 0
+   "submit": 1
   },
   {
    "parent": "Page",
@@ -7321,7 +7420,7 @@
    "read": 1,
    "write": 1,
    "create": 0,
-   "submit": 0
+   "submit": 1
   },
   {
    "parent": "Annual Performance Review",
@@ -7690,7 +7789,7 @@
    "read": 1,
    "write": 1,
    "create": 1,
-   "submit": 0
+   "submit": 1
   },
   {
    "parent": "Budget",
@@ -8239,7 +8338,7 @@
    "read": 1,
    "write": 1,
    "create": 0,
-   "submit": 0
+   "submit": 1
   },
   {
    "parent": "User",
@@ -8330,6 +8429,69 @@
    "write": 1,
    "create": 0,
    "submit": 0
+  },
+  {
+   "parent": "Employee",
+   "role": "HR Manager",
+   "permlevel": 3,
+   "read": 1,
+   "write": 1,
+   "create": 0,
+   "submit": 0
+  },
+  {
+   "parent": "Employee",
+   "role": "HR Ops",
+   "permlevel": 3,
+   "read": 1,
+   "write": 1,
+   "create": 0,
+   "submit": 0
+  },
+  {
+   "parent": "Employee",
+   "role": "HR Ops - VFQ Email",
+   "permlevel": 3,
+   "read": 1,
+   "write": 1,
+   "create": 0,
+   "submit": 0
+  },
+  {
+   "parent": "Employee",
+   "role": "System Manager",
+   "permlevel": 3,
+   "read": 1,
+   "write": 1,
+   "create": 0,
+   "submit": 0
+  },
+  {
+   "parent": "Employee",
+   "role": "HR User",
+   "permlevel": 3,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "submit": 0
+  },
+  {
+   "parent": "Employee",
+   "role": "CHRO",
+   "permlevel": 3,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "submit": 0
+  },
+  {
+   "parent": "Employee",
+   "role": "Head of OD & Total Rewards",
+   "permlevel": 3,
+   "read": 1,
+   "write": 0,
+   "create": 0,
+   "submit": 0
   }
  ],
  "roles": [
@@ -8379,8 +8541,8 @@
    "name": "Job Requisition Approval",
    "document_type": "Job Requisition",
    "is_active": 1,
-   "states": 4,
-   "transitions": 4
+   "states": 5,
+   "transitions": 5
   },
   {
    "name": "Job Applicant Open to Onboarding Automation",
@@ -8783,7 +8945,10 @@
    "name": "HR Operations",
    "shortcuts": [
     "Activation and COI Status",
-    "COI Awaiting Signed Copy",
+    "COI Awaiting Employee",
+    "COI Declaration Register",
+    "COI Declarations",
+    "COI Declared Relationships",
     "COI Sending Failed",
     "Employee",
     "Employee Leave Balance",
@@ -8806,11 +8971,13 @@
    "shortcuts": [
     "Activation and COI Status",
     "Annual Performance Review",
-    "COI Awaiting Signed Copy",
+    "COI Awaiting Employee",
     "CXO Hiring Approval",
+    "Department",
     "Employee",
     "Employee Exit",
     "Frappe HR App",
+    "Function",
     "Interview",
     "Job Applicant",
     "Job Opening",
@@ -8820,6 +8987,7 @@
     "Mid-Year Review",
     "Organizational Chart",
     "Pending Activation",
+    "Position",
     "Probation Extension",
     "Probation Review",
     "Workforce Plan"
@@ -8908,6 +9076,7 @@
  ],
  "print_formats": [
   "Appointment Letter",
+  "COI Declaration",
   "Job Opening - One Pager",
   "Resignation Acknowledgement",
   "Resignation Letter"
@@ -8917,6 +9086,7 @@
   "resignation-request"
  ],
  "dashboard_charts": [
+  "COI Declarations by Status",
   "CXO Approval - Avg Days by Stage",
   "Hiring by Source",
   "Recruitment Funnel",
@@ -8926,6 +9096,10 @@
  "number_cards": [
   "Applicants In Process",
   "Awaiting Joining",
+  "COI Links Expired",
+  "COI Pending",
+  "COI Potential Conflicts",
+  "COI Submitted",
   "CXO Approvals Pending",
   "Open Job Openings",
   "Workforce Plans Pending Approval"
@@ -8971,5 +9145,17 @@
    "Expense Claims",
    "Users"
   ]
- }
+ },
+ "submittable": [
+  "Workforce Plan",
+  "Job Requisition",
+  "Job Opening",
+  "CXO Hiring Approval",
+  "Probation Review",
+  "Probation Extension",
+  "Mid-Year Review",
+  "Annual Performance Review",
+  "Employee Exit",
+  "Leave Application"
+ ]
 }

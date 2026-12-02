@@ -104,7 +104,7 @@ for a in apps:
         "lo": lo, "mid": mid, "hi": hi, "exp": a.custom_expected_salary, "agr": a.custom_agreed_salary, "basis": basis, "compa": round(sal / mid, 2) if (sal and mid) else None,
         "vs_mid": round((sal - mid) * 100.0 / mid, 1) if (sal and mid) else None, "above_max": (sal - hi) if (sal and hi and sal > hi) else 0, "pos": pos,
         "exc": "Yes" if a.custom_exceptional_salary_case else "", "ctc": a.custom_ctc_total, "ctc_m": a.custom_ctc_total_monthly})
-columns = [C("ja", "Job Applicant", "Link", "Job Applicant", 170), C("name", "Applicant", "Data", None, 150), C("jo", "Job Opening", "Link", "Job Opening", 160), C("role", "Role Classification", "Link", "Designation", 150), C("dept", "Department", "Link", "Department", 140),
+columns = [C("ja", "Job Applicant", "Link", "Job Applicant", 170), C("name", "Applicant", "Data", None, 150), C("jo", "Job Opening", "Link", "Job Opening", 160), C("role", "Position Title", "Link", "Position", 150), C("dept", "Department", "Link", "Department", 140),
     C("status", "Recruitment Status", "Data", None, 140),
     C("lo", "Salary Range Low (USD)", "Currency", None, 120), C("mid", "Salary Range Mid (USD)", "Currency", None, 120), C("hi", "Salary Range Max (USD)", "Currency", None, 120), C("exp", "Expected Salary (USD)", "Currency", None, 140), C("agr", "Agreed Salary (USD)", "Currency", None, 140),
     C("basis", "Benchmarked On", "Data", None, 110), C("compa", "Compa-Ratio", "Float", None, 100), C("vs_mid", "vs Mid %", "Percent", None, 90), C("pos", "Position in Range", "Data", None, 120), C("above_max", "Above Max (USD)", "Currency", None, 120),
