@@ -1,0 +1,40 @@
+{
+ "doctype": "Report",
+ "name": "HR - Onboarding - Activation and COI Status",
+ "report_name": "HR - Onboarding - Activation and COI Status",
+ "ref_doctype": "Employee",
+ "report_type": "Report Builder",
+ "is_standard": "Yes",
+ "module": "VFQ HR",
+ "disabled": 0,
+ "add_total_row": 0,
+ "prepared_report": 0,
+ "json": "{\"filters\": [[\"Employee\", \"status\", \"!=\", \"Left\", false]], \"columns\": [[\"name\", \"Employee\"], [\"employee_name\", \"Employee\"], [\"date_of_joining\", \"Employee\"], [\"department\", \"Employee\"], [\"designation\", \"Employee\"], [\"custom_vendor\", \"Employee\"], [\"status\", \"Employee\"], [\"custom_activation_status\", \"Employee\"], [\"company_email\", \"Employee\"], [\"user_id\", \"Employee\"], [\"custom_activated_by\", \"Employee\"], [\"custom_activated_on\", \"Employee\"], [\"custom_coi_status\", \"Employee\"], [\"custom_coi_trigger_date\", \"Employee\"], [\"custom_coi_sent_to\", \"Employee\"]], \"fields\": [\"`tabEmployee`.`name`\", \"`tabEmployee`.`employee_name`\", \"`tabEmployee`.`date_of_joining`\", \"`tabEmployee`.`department`\", \"`tabEmployee`.`designation`\", \"`tabEmployee`.`custom_vendor`\", \"`tabEmployee`.`status`\", \"`tabEmployee`.`custom_activation_status`\", \"`tabEmployee`.`company_email`\", \"`tabEmployee`.`user_id`\", \"`tabEmployee`.`custom_activated_by`\", \"`tabEmployee`.`custom_activated_on`\", \"`tabEmployee`.`custom_coi_status`\", \"`tabEmployee`.`custom_coi_trigger_date`\", \"`tabEmployee`.`custom_coi_sent_to`\"], \"order_by\": \"`tabEmployee`.`modified` desc\", \"add_totals_row\": 0, \"page_length\": 100}",
+ "roles": [
+  {
+   "role": "HR Ops"
+  },
+  {
+   "role": "HR Ops - VFQ Email"
+  },
+  {
+   "role": "HR Manager"
+  },
+  {
+   "role": "HR User"
+  },
+  {
+   "role": "CHRO"
+  },
+  {
+   "role": "Head of OD & Total Rewards"
+  },
+  {
+   "role": "System Manager"
+  }
+ ],
+ "columns": [],
+ "filters": [],
+ "modified": "2026-11-29 14:00:00.000000",
+ "docstatus": 0
+}

@@ -1,0 +1,68 @@
+[
+ {
+  "function_name": "CBU",
+  "parent_function": null,
+  "is_group": 1,
+  "disabled": 0
+ },
+ {
+  "function_name": "CEO Directorate",
+  "parent_function": null,
+  "is_group": 1,
+  "disabled": 0
+ },
+ {
+  "function_name": "COO Directorate",
+  "parent_function": null,
+  "is_group": 1,
+  "disabled": 0
+ },
+ {
+  "function_name": "COPS",
+  "parent_function": null,
+  "is_group": 1,
+  "disabled": 0
+ },
+ {
+  "function_name": "EBU",
+  "parent_function": null,
+  "is_group": 1,
+  "disabled": 0
+ },
+ {
+  "function_name": "Finance Directorate",
+  "parent_function": null,
+  "is_group": 1,
+  "disabled": 0
+ },
+ {
+  "function_name": "Legal",
+  "parent_function": null,
+  "is_group": 1,
+  "disabled": 0
+ },
+ {
+  "function_name": "Regulatory",
+  "parent_function": null,
+  "is_group": 1,
+  "disabled": 0
+ },
+ {
+  "function_name": "Retail",
+  "parent_function": null,
+  "is_group": 1,
+  "disabled": 0
+ },
+ {
+  "function_name": "Technology Directorate",
+  "parent_function": null,
+  "is_group": 1,
+  "disabled": 0
+ },
+ {
+  "function_name": "Product Development",
+  "parent_function": "Technology Directorate",
+  "is_group": 0,
+  "disabled": 0
+ }
+]
