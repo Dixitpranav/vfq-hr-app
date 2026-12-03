@@ -21,7 +21,7 @@ fec_matches = frappe.db.sql("""
     from `tabJob Applicant` ja
     where ja.custom_recruitment_status = 'Onboarded'
       and ja.custom_employee_created = 1
-      and ja.designation = %(designation)s
+      and (ja.custom_role_classification = %(designation)s or ja.designation = %(designation)s)
       and (ifnull(ja.custom_department, '') = %(sub_function)s
            or ja.custom_department in (select dp.name from `tabDepartment` dp where dp.parent_department = %(sub_function)s))
       and ifnull(ja.custom_agreed_salary, 0) > 0
@@ -29,7 +29,30 @@ fec_matches = frappe.db.sql("""
     limit 2
 """, {"designation": designation, "sub_function": sub_function}, as_dict=True)
 
-if len(fec_matches) >= 1:
+# Nobody onboarded through this flow yet: use the people already working in this role.
+fec_employees = []
+if not fec_matches:
+    fec_employees = frappe.db.sql("""
+        select e.name, coalesce(nullif(e.custom_agreed_salary, 0), e.ctc) as cost
+        from `tabEmployee` e
+        where e.status = 'Active'
+          and (e.custom_role_classification = %(designation)s or e.designation = %(designation)s)
+          and (ifnull(e.department, '') = %(sub_function)s
+               or e.department in (select dp.name from `tabDepartment` dp where dp.parent_department = %(sub_function)s))
+          and coalesce(nullif(e.custom_agreed_salary, 0), e.ctc, 0) > 0
+        order by e.date_of_joining desc
+        limit 2
+    """, {"designation": designation, "sub_function": sub_function}, as_dict=True)
+
+if fec_employees:
+    fec_costs = [frappe.utils.flt(e.cost) for e in fec_employees]
+    frappe.response["message"] = {
+        "found": True,
+        "existing_cost_usd": sum(fec_costs) / len(fec_costs),
+        "summary": f"Average yearly salary of {len(fec_employees)} current employee(s) in this role.",
+        "match_count": len(fec_employees)
+    }
+elif len(fec_matches) >= 1:
     fec_salaries = [frappe.utils.flt(m.custom_agreed_salary) for m in fec_matches]
     fec_avg = sum(fec_salaries) / len(fec_salaries)
     fec_names = ", ".join(m.applicant for m in fec_matches)

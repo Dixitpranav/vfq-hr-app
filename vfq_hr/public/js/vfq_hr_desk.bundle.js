@@ -12,7 +12,7 @@
 	function on_desktop() {
 		var path = (window.location.pathname || "").replace(/\/+$/, "");
 		if (path !== "/desk" && path !== "/app") return false;
-		var route = frappe.get_route ? frappe.get_route() : [];
+		var route = (frappe.get_route && frappe.get_route()) || [];
 		return !route.length || !route[0] || route[0] === "desktop";
 	}
 
@@ -39,7 +39,7 @@
 
 	// The app's own workspaces (from boot) that this user may NOT open, e.g. "HR" for an employee.
 	function on_blocked_vfq_workspace() {
-		var route = frappe.get_route ? frappe.get_route() : [];
+		var route = (frappe.get_route && frappe.get_route()) || [];
 		if (route[0] !== "Workspaces" || !route[1]) return false;
 		var all = frappe.boot.vfq_hr_workspaces || [];
 		return all.indexOf(route[1]) !== -1 && allowed_workspaces().indexOf(route[1]) === -1;
@@ -100,4 +100,39 @@
 	$(document).on("page-change", redirect_if_needed);
 	if (frappe.router && frappe.router.on) frappe.router.on("change", redirect_if_needed);
 	$(redirect_if_needed);
+})();
+
+// Workspace pages: a shortcut or card the user has no access to leaves an empty cell. Close those gaps,
+// and hide headings that have nothing under them.
+(function () {
+	function tidy() {
+		var editor = document.querySelector('[id^="page-Workspaces"] .codex-editor, .page-container[data-page-route="Workspaces"] .codex-editor');
+		if (!editor || document.querySelector(".workspace-edit-mode, .editor-js-container.edit-mode")) return;
+		var heading = null,
+			filled = false;
+		function close_heading() {
+			if (heading) heading.classList.toggle("vfq-empty-block", !filled);
+		}
+		editor.querySelectorAll(".ce-block").forEach(function (block) {
+			if (block.querySelector(".ce-header")) {
+				close_heading();
+				heading = block;
+				filled = false;
+			} else if (!block.querySelector(".spacer, .widget.spacer")) {
+				var empty = !block.querySelector(".widget, .ce-paragraph, img, table") && !block.textContent.trim();
+				block.classList.toggle("vfq-empty-block", empty);
+				filled = filled || !empty;
+			}
+		});
+		close_heading();
+	}
+	function run() {
+		if (((frappe.get_route && frappe.get_route()) || [])[0] !== "Workspaces") return;
+		[100, 400, 900, 1800, 3500].forEach(function (ms) {
+			setTimeout(tidy, ms);
+		});
+	}
+	$(document).on("page-change", run);
+	if (frappe.router && frappe.router.on) frappe.router.on("change", run);
+	$(run);
 })();

@@ -72,6 +72,9 @@ def budget_line_query(doctype, txt, searchfield, start, page_len, filters):
 	rows = frappe.get_all("Budget", filters=cond, fields=["name", title], order_by="name desc", limit_page_length=0)
 	fy = filters.get("fiscal_year")
 	rows = [r for r in rows if budget_covers_year(r.name, fy)]
+	off = set(frappe.get_all("Cost Center", filters={"disabled": 1}, pluck="name"))
+	if off:
+		rows = [r for r in rows if frappe.db.get_value("Budget", r.name, "cost_center") not in off]
 	start, page_len = int(start or 0), int(page_len or 20)
 	return [[r.name, r.get(title) or ""] for r in rows[start : start + page_len]]
 

@@ -1,5 +1,48 @@
 # VFQ HR build report
 
+## 16.0.24 (3 Dec 2026): hiring flow fixes and access rules
+
+**Masters** (patch `hiring_flow_16_0_24`, code in `vfq_hr/masters.py`)
+- Fiscal year 2027 is created.
+- Department, Function and department Cost Center IDs are the plain name, without " - General" and the company
+  abbreviation (`vfq_hr/naming.py`). Every record follows. ERPNext's own root and default cost centers keep their IDs.
+- One Cost Center and one Budget Line per main department. Other cost centers are deleted, or disabled while in use.
+  The new budget lines hold a placeholder amount that never blocks spending; Finance enters the real amounts.
+
+**Access** (`vfq_hr/access.py`)
+- Employee records are changed by HR roles only, whatever the Role Permission Manager says (CXO roles keep the rights
+  they are given there).
+- Workforce Plans, Job Requisitions and Budgets are limited to the user's own function, except HR, Finance and CXO
+  roles. A User Permission on Function adds a function.
+- Employee Self Service users see only Job Applicants who will report to them.
+- Approvers are no longer blocked by their own Employee User Permission (this stopped CEO approvals).
+
+**Approvals and notifications**
+- Approval timeline on the Workforce Plan, same as on the CXO Hiring Approval.
+- Bells and emails for each approver of Workforce Plan, Job Requisition and CXO Hiring Approval. Notifications had no
+  condition type, so v16 ignored their conditions; importing fixtures also never enables a notification on an existing
+  site, so the patch does it. Workforce Plan emails no longer depend on a PDF attachment.
+
+**Money** (`vfq_hr/budget.py`)
+- Budget Per Headcount and the role line cost always agree. Approved plans are not changed.
+- From CXO approval the plan reserves the Agreed Salary of the applicant; backing off restores the average.
+- The CXO Hiring Approval shows how far the agreed salaries go over the plan's remaining budget.
+- "Last Posted to Ledger" moves when Finance submits the accrual entry, not when the draft is created.
+- Fetch Existing Cost uses the Position Title and falls back to current employees in the role.
+
+**Job Applicant** (`vfq_hr/hiring.py`)
+- Shortlist needs every detail the CXO approval and the Employee record use; a popup asks for what is missing.
+- CTC breakdown is a table of Salary Components. Its total must equal the Agreed Salary before Onboard.
+- Only the workflow changes the stage or creates the Employee. Connections show the plan, requisition and opening.
+
+**Vendor** (`vfq_hr/vendor_change.py`)
+- HR can add a missing vendor on a submitted Job Opening.
+- Changing the vendor on an Employee shows the effect on holidays, leave and probation, and applies it from the chosen date.
+
+**Other**: posting dates are editable by HR Manager only (`vfq_hr/posting_date.py`); the HR page has no empty gaps per
+role; the One Pager shows "Page X of Y" when printed from the browser too.
+Job Requisition has one Actions menu; Job Opening has a tighter layout and no Reopen button.
+
 ## 16.0.23 (3 Dec 2026): Branch removed
 
 - The hidden Branch field on Job Applicant was mandatory from Shortlisted onwards and blocked the save. The field

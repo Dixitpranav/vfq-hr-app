@@ -113,39 +113,18 @@ frappe.ui.form.on("Job Requisition Role", {
         }
         frappe.call({
             method: "fetch_existing_cost_for_role",
-            args: { designation: row.designation, sub_function: row.sub_function },
+            args: { designation: row.role_classification || row.designation, sub_function: row.sub_function },
             callback: function (r) {
                 if (!r.message) return;
                 if (!r.message.found) {
-                    frappe.show_alert({message: "No onboarding history found for this role. Your current Existing Cost was kept - enter it manually if needed.", indicator: "orange"});
+                    frappe.show_alert({message: "No onboarded hire or current employee with a salary was found for this role. Your current Existing Cost was kept - enter it manually if needed.", indicator: "orange"});
                     return;
                 }
                 frappe.model.set_value(cdt, cdn, "existing_cost_usd", r.message.existing_cost_usd);
                 frappe.model.set_value(cdt, cdn, "existing_cost_source_summary", r.message.summary);
                 frm.refresh_field("custom_roles");
 
-                // Also push the freshly fetched value back onto the linked Workforce Plan
-                // Position, so the plan stays in sync with what was just re-fetched here.
-                if (row.workforce_plan_position) {
-                    frappe.call({
-                        method: "frappe.client.set_value",
-                        args: {
-                            doctype: "Workforce Plan Position",
-                            name: row.workforce_plan_position,
-                            fieldname: {
-                                existing_cost_usd: r.message.existing_cost_usd,
-                                existing_cost_source_summary: r.message.summary
-                            }
-                        }
-                    });
-                }
-
-                frappe.show_alert({
-                    message: r.message.found
-                        ? "Existing Cost re-fetched and pushed to the linked Workforce Plan."
-                        : "No onboarding history found yet -- see the explanation below the field.",
-                    indicator: r.message.found ? "green" : "orange"
-                });
+                frappe.show_alert({message: __("Existing Cost fetched."), indicator: "green"});
             }
         });
     }

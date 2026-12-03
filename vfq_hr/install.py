@@ -48,6 +48,7 @@ def after_install():
 	ensure_branding_fields()
 	result = seed_masters()
 	apply_hr_settings()
+	ensure_salary_components()
 	ensure_default_app()
 	ensure_coi_setup()
 	apply_workspace_visibility()
@@ -56,6 +57,7 @@ def after_install():
 
 
 def after_migrate():
+	from vfq_hr.access import lock_employee_role_permissions
 	from vfq_hr.branding import clear_branding_cache, ensure_branding_fields
 
 	ensure_branding_fields()
@@ -68,7 +70,46 @@ def after_migrate():
 	ensure_workspaces()
 	apply_workspace_visibility()
 	repair_employee_logins()
+	lock_employee_role_permissions()
+	backfill_hiring_fields()
 	frappe.clear_cache()
+
+
+def ensure_salary_components():
+	"""Insert-only: the components used in the Job Applicant CTC breakdown."""
+	types = (frappe.get_meta("Salary Component").get_field("type").options or "").split("\n")
+	employer = "Employer Contribution" if "Employer Contribution" in types else "Earning"
+	for name, abbr, kind in (("Basic", "B", "Earning"), ("Allowance", "ALW", "Earning"), ("Benefits", "BNF", employer)):
+		if not frappe.db.exists("Salary Component", name):
+			frappe.get_doc({"doctype": "Salary Component", "salary_component": name, "salary_component_abbr": abbr,
+				"type": kind}).insert(ignore_permissions=True)
+
+
+def backfill_hiring_fields():
+	"""16.0.24: fill new fields on existing records (requisition of applicants, approval history of plans)."""
+	from vfq_hr.access import PLAN_STAGES, PLAN_APPROVERS
+
+	try:
+		frappe.db.sql("""update `tabJob Applicant` ja inner join `tabJob Opening` jo on jo.name = ja.job_title
+			set ja.custom_job_requisition = jo.job_requisition
+			where ifnull(ja.custom_job_requisition, '') = '' and ifnull(jo.job_requisition, '') != ''""")
+		order = [*PLAN_APPROVERS, "Approved"]
+		for wp in frappe.get_all("Workforce Plan", filters={"workflow_state": ["in", order[1:]],
+				"custom_hod_approved_on": ["is", "not set"]}, pluck="name"):
+			# each workflow step leaves a comment with the state the plan moved to
+			steps = frappe.get_all("Comment", filters={"reference_doctype": "Workforce Plan", "reference_name": wp,
+				"comment_type": "Workflow"}, fields=["content", "owner", "creation"], order_by="creation asc")
+			values = {}
+			for s in steps:
+				if s.content == "Draft":
+					values = {}
+				elif s.content in order[1:]:
+					key = PLAN_STAGES[order[order.index(s.content) - 1]]
+					values[f"custom_{key}_approved_by"], values[f"custom_{key}_approved_on"] = s.owner, s.creation
+			if values:
+				frappe.db.set_value("Workforce Plan", wp, values, update_modified=False)
+	except Exception:
+		frappe.log_error(title="VFQ HR: fill new hiring fields")
 
 
 def repair_employee_logins():
@@ -234,17 +275,15 @@ def create_departments(company):
 
 	bench --site <site> execute vfq_hr.install.create_departments --kwargs '{"company": "<Company name>"}'
 	"""
-	abbr = frappe.db.get_value("Company", company, "abbr")
-	if not abbr:
+	from vfq_hr.naming import record_name
+
+	if not frappe.db.exists("Company", company):
 		frappe.throw(f"Company {company} not found")
 	created = 0
 	for d in _load("department.json") or []:
-		name = f"{d['department_name']} - {abbr}"
-		if frappe.db.exists("Department", name):
+		if record_name("Department", d["department_name"], company):
 			continue
-		parent = "All Departments" if d["parent"] == "All Departments" else f"{d['parent']} - {abbr}"
-		if not frappe.db.exists("Department", parent):
-			parent = "All Departments"
+		parent = record_name("Department", d["parent"], company) or "All Departments"
 		doc = frappe.get_doc({
 			"doctype": "Department",
 			"department_name": d["department_name"],

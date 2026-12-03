@@ -10,3 +10,8 @@
 #page-desktop .desktop-icon:hover .icon-container {
 	box-shadow: 0 4px 12px color-mix(in srgb, var(--vfq-brand, #e60000) 25%, transparent);
 }
+
+/* Workspace blocks the user has no access to (see vfq_hr_desk.bundle.js). */
+.ce-block.vfq-empty-block {
+	display: none !important;
+}
