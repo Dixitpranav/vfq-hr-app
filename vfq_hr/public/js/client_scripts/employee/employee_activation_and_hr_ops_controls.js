@@ -1,5 +1,5 @@
 // Client Script: Employee - Activation and HR Ops Controls (Employee, Form)
-const EMP_CORE_FIELDS = ["company","designation","department","custom_role_classification","custom_hiring_type","custom_function","custom_sub_function","reports_to","branch","payroll_cost_center","job_applicant","custom_cxo_approval","custom_compa_ratio","employment_type","custom_variable_pay_type","custom_variable_pay_basis","custom_variable_pay_value","date_of_joining","custom_budget_plan","custom_budget_line","custom_work_country","custom_agreed_salary","ctc","custom_project","custom_vendor","status"];
+const EMP_CORE_FIELDS = ["company","designation","department","custom_role_classification","custom_hiring_type","custom_function","custom_sub_function","reports_to","payroll_cost_center","job_applicant","custom_cxo_approval","custom_compa_ratio","employment_type","custom_variable_pay_type","custom_variable_pay_basis","custom_variable_pay_value","date_of_joining","custom_budget_plan","custom_budget_line","custom_work_country","custom_agreed_salary","ctc","custom_project","custom_vendor","status"];
 frappe.ui.form.on("Employee", {
   refresh(frm) {
     const roles = frappe.user_roles || [];

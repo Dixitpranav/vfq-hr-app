@@ -2,7 +2,7 @@
 # Type: DocType Event | DocType: Employee | Event: Before Save
 # Runs with the same variables as a Frappe Server Script (see vfq_hr/runner.py).
 
-CORE_X = json.loads("[\"company\",\"designation\",\"department\",\"custom_role_classification\",\"custom_hiring_type\",\"custom_function\",\"custom_sub_function\",\"reports_to\",\"branch\",\"payroll_cost_center\",\"job_applicant\",\"custom_cxo_approval\",\"custom_compa_ratio\",\"employment_type\",\"custom_variable_pay_type\",\"custom_variable_pay_basis\",\"custom_variable_pay_value\",\"date_of_joining\",\"custom_budget_plan\",\"custom_budget_line\",\"custom_work_country\",\"custom_agreed_salary\",\"ctc\",\"custom_project\",\"custom_vendor\",\"status\"]")
+CORE_X = json.loads("[\"company\",\"designation\",\"department\",\"custom_role_classification\",\"custom_hiring_type\",\"custom_function\",\"custom_sub_function\",\"reports_to\",\"payroll_cost_center\",\"job_applicant\",\"custom_cxo_approval\",\"custom_compa_ratio\",\"employment_type\",\"custom_variable_pay_type\",\"custom_variable_pay_basis\",\"custom_variable_pay_value\",\"date_of_joining\",\"custom_budget_plan\",\"custom_budget_line\",\"custom_work_country\",\"custom_agreed_salary\",\"ctc\",\"custom_project\",\"custom_vendor\",\"status\"]")
 CORE = CORE_X + ["custom_activation_status"]
 NUM = ["Currency", "Float", "Int", "Percent"]
 roles = frappe.get_all("Has Role", filters={"parent": frappe.session.user, "parenttype": "User"}, pluck="role")
