@@ -57,4 +57,7 @@ def assign_leave_policy_for_employee(*args, **kwargs):
 
 @frappe.whitelist()
 def fetch_existing_cost_for_role(*args, **kwargs):
+	from vfq_hr.access import check_department_function
+
+	check_department_function(frappe.form_dict.get("sub_function"))
 	return run_api('Fetch Existing Cost for Role')

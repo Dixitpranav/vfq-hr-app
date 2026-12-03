@@ -16,6 +16,9 @@ for p in plans:
     delta_usd = consumed - last_posted
     if delta_usd <= 0:
         continue
+    # A draft accrual entry already covers this plan: wait until Finance submits or deletes it.
+    if vfq_accrual_pending(p.name):
+        continue
     if not p.budget_line or not p.cost_center:
         skipped.append({"plan": p.name, "reason": "missing budget_line or cost_center"})
         continue
@@ -82,7 +85,7 @@ for company, rows in by_company.items():
             "user_remark": "Workforce Plan %s - Consumed budget accrual (USD %.2f x %.4f)" % (row["plan"], row["delta_usd"], rate)
         })
         total_in_company_currency += amount
-        posted_plans.append({"plan": row["plan"], "consumed": row["consumed"]})
+        posted_plans.append({"plan": row["plan"], "delta": row["delta_usd"]})
 
     if debit_lines:
         debit_lines.append({
@@ -102,9 +105,9 @@ for company, rows in by_company.items():
         )
         for line in debit_lines:
             je.append("accounts", line)
+        # "Last Posted to Ledger" on the plans moves when Finance submits this entry (vfq_hr/budget.py).
+        je.custom_vfq_plan_accrual = json.dumps({x["plan"]: x["delta"] for x in posted_plans})
         je.insert(ignore_permissions=True)
-        for row in posted_plans:
-            frappe.db.set_value("Workforce Plan", row["plan"], "custom_last_posted_consumed_budget", row["consumed"])
         frappe.db.commit()
 
 for row in skipped:

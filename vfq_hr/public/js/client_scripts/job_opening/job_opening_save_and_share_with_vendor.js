@@ -1,6 +1,7 @@
 // Client Script: Job Opening - Save and Share with Vendor (Job Opening, Form)
 frappe.ui.form.on('Job Opening', {
     refresh: function(frm) {
+        frm.remove_custom_button(__('Reopen Job Opening'));
         if (frm.doc.status === 'Open & To be shared with vendor') {
             frm.disable_form();
             frm.disable_save();

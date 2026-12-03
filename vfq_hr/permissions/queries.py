@@ -1,5 +1,10 @@
 # Auto-generated: permission query hooks backed by the site's Permission Query scripts.
+from vfq_hr import access
 from vfq_hr.runner import run_permission_query
+
+
+def _and(*conditions):
+	return " and ".join(f"({c})" for c in conditions if c)
 
 
 def pq_annual_performance_review(user=None, doctype=None):
@@ -31,7 +36,7 @@ def pq_expense_claim(user=None, doctype=None):
 
 
 def pq_job_applicant(user=None, doctype=None):
-	return run_permission_query('Job Applicant', user)
+	return _and(run_permission_query('Job Applicant', user), access.applicant_condition(user))
 
 
 def pq_job_opening(user=None, doctype=None):
@@ -39,7 +44,7 @@ def pq_job_opening(user=None, doctype=None):
 
 
 def pq_job_requisition(user=None, doctype=None):
-	return run_permission_query('Job Requisition', user)
+	return _and(run_permission_query('Job Requisition', user), access.requisition_condition(user))
 
 
 def pq_leave_allocation(user=None, doctype=None):
@@ -67,4 +72,8 @@ def pq_salary_slip(user=None, doctype=None):
 
 
 def pq_workforce_plan(user=None, doctype=None):
-	return run_permission_query('Workforce Plan', user)
+	return _and(run_permission_query('Workforce Plan', user), access.plan_condition(user))
+
+
+def pq_budget(user=None, doctype=None):
+	return access.budget_condition(user)

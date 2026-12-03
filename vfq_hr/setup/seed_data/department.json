@@ -58,14 +58,14 @@
  {
   "department_name": "Technology Project",
   "parent": "All Departments",
-  "is_group": 1,
+  "is_group": 0,
   "custom_function": "Technology Directorate",
   "custom_sub_function": null
  },
  {
   "department_name": "Technology Security",
   "parent": "All Departments",
-  "is_group": 1,
+  "is_group": 0,
   "custom_function": "Technology Directorate",
   "custom_sub_function": null
  },
@@ -196,13 +196,6 @@
   "custom_sub_function": null
  },
  {
-  "department_name": "Product Development - General",
-  "parent": "Product Development",
-  "is_group": 0,
-  "custom_function": "Technology Directorate",
-  "custom_sub_function": null
- },
- {
   "department_name": "Fixed Design",
   "parent": "Rollout",
   "is_group": 0,
@@ -218,13 +211,6 @@
  },
  {
   "department_name": "Project Management",
-  "parent": "Rollout",
-  "is_group": 0,
-  "custom_function": "Technology Directorate",
-  "custom_sub_function": null
- },
- {
-  "department_name": "Rollout - General",
   "parent": "Rollout",
   "is_group": 0,
   "custom_function": "Technology Directorate",
@@ -280,13 +266,6 @@
   "custom_sub_function": null
  },
  {
-  "department_name": "Service Management - General",
-  "parent": "Service Management",
-  "is_group": 0,
-  "custom_function": "Technology Directorate",
-  "custom_sub_function": null
- },
- {
   "department_name": "iPay (Mobile Money)-Technology",
   "parent": "TEC - iPay (Mobile Money)",
   "is_group": 0,
@@ -310,20 +289,6 @@
  {
   "department_name": "Technology Planning, Fixed & PMO",
   "parent": "Technology Head Office",
-  "is_group": 0,
-  "custom_function": "Technology Directorate",
-  "custom_sub_function": null
- },
- {
-  "department_name": "Technology Project - General",
-  "parent": "Technology Project",
-  "is_group": 0,
-  "custom_function": "Technology Directorate",
-  "custom_sub_function": null
- },
- {
-  "department_name": "Technology Security - General",
-  "parent": "Technology Security",
   "is_group": 0,
   "custom_function": "Technology Directorate",
   "custom_sub_function": null

@@ -22,6 +22,9 @@ if (
     if job_req and frappe.utils.flt(job_req.no_of_positions) > 0:
         committed_release_headcount = headcount_increment
         committed_release_budget = frappe.utils.flt(job_req.custom_annual_budget_impact) / frappe.utils.flt(job_req.no_of_positions)
+        # After CXO approval the plan holds this applicant's agreed salary instead (vfq_hr/budget.py).
+        if frappe.utils.flt(doc.get("custom_reserved_budget")):
+            committed_release_budget = frappe.utils.flt(doc.custom_reserved_budget)
 
     if doc.custom_budget_plan:
         budget_plan = frappe.get_doc("Workforce Plan", doc.custom_budget_plan)
@@ -89,4 +92,5 @@ if (
             frappe.utils.flt(job_req.custom_approved_budget) - new_consumed_budget,
         )
 
+    doc.db_set("custom_reserved_budget", 0)
     doc.db_set("custom_budget_consumed", 1)

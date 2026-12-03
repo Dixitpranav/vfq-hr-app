@@ -139,7 +139,8 @@ def sync_holiday_list_assignment(doc, method=None):
 		return
 	list_start = frappe.db.get_value("Holiday List", doc.holiday_list, "from_date")
 	if current:
-		from_date = frappe.utils.today()
+		changes = doc.flags.get("vfq_vendor_changes") or {}
+		from_date = str(changes.get("date") or frappe.utils.today())
 	else:
 		from_date = max(str(list_start or ""), str(doc.get("date_of_joining") or "")) or frappe.utils.today()
 	try:

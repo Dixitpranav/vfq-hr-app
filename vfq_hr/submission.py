@@ -70,6 +70,8 @@ def job_opening_validate(doc, method=None):
 
 def job_opening_before_update_after_submit(doc, method=None):
 	before = doc.get_doc_before_save()
+	if before and before.custom_vendor != doc.custom_vendor and before.status == doc.status:
+		return  # HR adding a missing vendor (vfq_hr/vendor_change.py)
 	if not before or before.status == doc.status:
 		return
 	if not _skip_rules():

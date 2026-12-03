@@ -297,24 +297,6 @@
   "method": "before_insert"
  },
  {
-  "name": "Job Applicant - Require CTC Breakdown for Onboarding",
-  "file": "job_applicant_require_ctc_breakdown_for_onboarding.py",
-  "type": "DocType Event",
-  "header_lines": 4,
-  "doctype": "Job Applicant",
-  "event": "Before Save",
-  "method": "validate"
- },
- {
-  "name": "Job Applicant - CTC Totals",
-  "file": "job_applicant_ctc_totals.py",
-  "type": "DocType Event",
-  "header_lines": 4,
-  "doctype": "Job Applicant",
-  "event": "Before Validate",
-  "method": "before_validate"
- },
- {
   "name": "Sync Self Service User Permissions (API)",
   "file": "sync_self_service_user_permissions_api.py",
   "type": "API",
@@ -356,15 +338,6 @@
   "header_lines": 4,
   "api_method": "save_cxo_send_back_reason",
   "allow_guest": 0
- },
- {
-  "name": "CXO Hiring Approval - Require Joining Details",
-  "file": "cxo_hiring_approval_require_joining_details.py",
-  "type": "DocType Event",
-  "header_lines": 4,
-  "doctype": "CXO Hiring Approval",
-  "event": "Before Save",
-  "method": "validate"
  },
  {
   "name": "CXO Hiring Approval - Require Summary Comments at Approval",

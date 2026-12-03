@@ -1,0 +1,71 @@
+{
+ "actions": [],
+ "creation": "2026-12-03 13:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "salary_component",
+  "type",
+  "currency",
+  "amount_yearly",
+  "amount_monthly"
+ ],
+ "fields": [
+  {
+   "columns": 4,
+   "fieldname": "salary_component",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Salary Component",
+   "options": "Salary Component",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "fetch_from": "salary_component.type",
+   "fieldname": "type",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Type",
+   "read_only": 1
+  },
+  {
+   "default": "USD",
+   "fieldname": "currency",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Currency",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "amount_yearly",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Yearly (USD)",
+   "non_negative": 1,
+   "options": "currency"
+  },
+  {
+   "columns": 2,
+   "fieldname": "amount_monthly",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Monthly (USD)",
+   "options": "currency",
+   "read_only": 1
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-03 13:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "VFQ HR",
+ "name": "Job Applicant Salary Component",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -3,6 +3,9 @@ frappe.ui.form.on('Workforce Plan', {
   refresh: function(frm) { set_position_function_filters(frm); init_function_restrictions(frm); },
   department: function(frm) {
     set_position_function_filters(frm);
+    // The plan Department is filled from the first row; only clear the rows when someone changed it by hand.
+    var rows = frm.doc.positions || [];
+    if (frm.doc.docstatus !== 0 || !frm.doc.department || (rows[0] && rows[0].sub_function === frm.doc.department)) return;
     var changed = false;
     (frm.doc.positions || []).forEach(function(row) {
       if (row.sub_function) { frappe.model.set_value(row.doctype, row.name, 'sub_function', null); changed = true; }

@@ -103,7 +103,7 @@ class TestVFQHRPackage(FrappeTestCase):
 		self.assertIn("Administrative Directorate", functions)
 		with open(os.path.join(seed, "department.json")) as f:
 			depts = json.load(f)
-		groups = {d["department_name"] for d in depts if d["is_group"]}
+		groups = {d["department_name"] for d in depts if d["parent"] == "All Departments"}
 		self.assertEqual(len(groups), 10)
 		for d in depts:
 			self.assertTrue(d["parent"] == "All Departments" or d["parent"] in groups, d)

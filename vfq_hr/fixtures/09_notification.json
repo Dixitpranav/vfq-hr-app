@@ -47,7 +47,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "CHRO Approval Needed: {{ doc.title }} ({{ doc.total_applicants }} applicant(s))",
@@ -97,7 +98,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "CEO Approval Needed: {{ doc.title }} ({{ doc.total_applicants }} applicant(s))",
@@ -147,7 +149,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "CAO Approval Needed (Email+System): {{ doc.title }}",
@@ -197,7 +200,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Ready to Onboard: {{ doc.applicant_name }}",
@@ -247,7 +251,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "CEO Approval Needed (Email+System): {{ doc.title }}",
@@ -297,7 +302,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Exit Request - Rejected",
@@ -361,7 +367,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Exit Request - Approved",
@@ -425,7 +432,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Exit Request - HR Approval Needed",
@@ -475,7 +483,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Exit Request - Manager Approval Needed",
@@ -525,7 +534,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Mid Year Review Notification - Email",
@@ -575,7 +585,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Leave - Pending HR Approval",
@@ -625,7 +636,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Leave - Pending Manager Approval",
@@ -675,7 +687,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Workforce Plan - Returned for Changes",
@@ -725,13 +738,14 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Bell - Workforce Plan - Returned for Changes",
   "docstatus": 0,
   "idx": 0,
-  "enabled": 0,
+  "enabled": 1,
   "is_standard": 0,
   "module": null,
   "channel": "System Notification",
@@ -775,7 +789,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Workforce Plan - Rejected",
@@ -839,13 +854,14 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Bell - Workforce Plan - Rejected",
   "docstatus": 0,
   "idx": 0,
-  "enabled": 0,
+  "enabled": 1,
   "is_standard": 0,
   "module": null,
   "channel": "System Notification",
@@ -903,13 +919,14 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Workforce Plan - Awaiting HOD Approval",
   "docstatus": 0,
   "idx": 0,
-  "enabled": 0,
+  "enabled": 1,
   "is_standard": 0,
   "module": null,
   "channel": "Email",
@@ -943,8 +960,8 @@
     "name": "8jfbkvkhtj",
     "docstatus": 0,
     "idx": 1,
-    "receiver_by_document_field": null,
-    "receiver_by_role": "HOD",
+    "receiver_by_document_field": "custom_next_approvers",
+    "receiver_by_role": null,
     "cc": null,
     "bcc": null,
     "condition": null,
@@ -953,13 +970,14 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Bell - Workforce Plan - Awaiting HOD Approval",
   "docstatus": 0,
   "idx": 0,
-  "enabled": 0,
+  "enabled": 1,
   "is_standard": 0,
   "module": null,
   "channel": "System Notification",
@@ -993,8 +1011,8 @@
     "name": "8ls8okk7aa",
     "docstatus": 0,
     "idx": 1,
-    "receiver_by_document_field": null,
-    "receiver_by_role": "HOD",
+    "receiver_by_document_field": "custom_next_approvers",
+    "receiver_by_role": null,
     "cc": null,
     "bcc": null,
     "condition": null,
@@ -1003,13 +1021,14 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Workforce Plan - Awaiting Head of OD and Total Rewards Approval",
   "docstatus": 0,
   "idx": 0,
-  "enabled": 0,
+  "enabled": 1,
   "is_standard": 0,
   "module": null,
   "channel": "Email",
@@ -1043,8 +1062,8 @@
     "name": "0jfdnl2feh",
     "docstatus": 0,
     "idx": 1,
-    "receiver_by_document_field": null,
-    "receiver_by_role": "Head of OD & Total Rewards",
+    "receiver_by_document_field": "custom_next_approvers",
+    "receiver_by_role": null,
     "cc": null,
     "bcc": null,
     "condition": null,
@@ -1053,13 +1072,14 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Bell - Workforce Plan - Awaiting Head of OD and Total Rewards Approval",
   "docstatus": 0,
   "idx": 0,
-  "enabled": 0,
+  "enabled": 1,
   "is_standard": 0,
   "module": null,
   "channel": "System Notification",
@@ -1093,8 +1113,8 @@
     "name": "2ls577m6q2",
     "docstatus": 0,
     "idx": 1,
-    "receiver_by_document_field": null,
-    "receiver_by_role": "Head of OD & Total Rewards",
+    "receiver_by_document_field": "custom_next_approvers",
+    "receiver_by_role": null,
     "cc": null,
     "bcc": null,
     "condition": null,
@@ -1103,13 +1123,14 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Workforce Plan - Awaiting Functional Head Approval",
   "docstatus": 0,
   "idx": 0,
-  "enabled": 0,
+  "enabled": 1,
   "is_standard": 0,
   "module": null,
   "channel": "Email",
@@ -1143,8 +1164,8 @@
     "name": "6jfcr9kpg5",
     "docstatus": 0,
     "idx": 1,
-    "receiver_by_document_field": null,
-    "receiver_by_role": "Functional Head",
+    "receiver_by_document_field": "custom_next_approvers",
+    "receiver_by_role": null,
     "cc": null,
     "bcc": null,
     "condition": null,
@@ -1153,13 +1174,14 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Bell - Workforce Plan - Awaiting Functional Head Approval",
   "docstatus": 0,
   "idx": 0,
-  "enabled": 0,
+  "enabled": 1,
   "is_standard": 0,
   "module": null,
   "channel": "System Notification",
@@ -1193,8 +1215,8 @@
     "name": "dls1nqg22i",
     "docstatus": 0,
     "idx": 1,
-    "receiver_by_document_field": null,
-    "receiver_by_role": "Functional Head",
+    "receiver_by_document_field": "custom_next_approvers",
+    "receiver_by_role": null,
     "cc": null,
     "bcc": null,
     "condition": null,
@@ -1203,13 +1225,14 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Workforce Plan - Awaiting CEO Approval",
   "docstatus": 0,
   "idx": 0,
-  "enabled": 0,
+  "enabled": 1,
   "is_standard": 0,
   "module": null,
   "channel": "Email",
@@ -1243,8 +1266,8 @@
     "name": "ajfgfrs3ri",
     "docstatus": 0,
     "idx": 1,
-    "receiver_by_document_field": null,
-    "receiver_by_role": "CEO / Final Approver",
+    "receiver_by_document_field": "custom_next_approvers",
+    "receiver_by_role": null,
     "cc": null,
     "bcc": null,
     "condition": null,
@@ -1253,13 +1276,14 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Bell - Workforce Plan - Awaiting CEO Approval",
   "docstatus": 0,
   "idx": 0,
-  "enabled": 0,
+  "enabled": 1,
   "is_standard": 0,
   "module": null,
   "channel": "System Notification",
@@ -1293,8 +1317,8 @@
     "name": "clruib89gf",
     "docstatus": 0,
     "idx": 1,
-    "receiver_by_document_field": null,
-    "receiver_by_role": "CEO / Final Approver",
+    "receiver_by_document_field": "custom_next_approvers",
+    "receiver_by_role": null,
     "cc": null,
     "bcc": null,
     "condition": null,
@@ -1303,13 +1327,14 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Workforce Plan - Awaiting CAO Approval",
   "docstatus": 0,
   "idx": 0,
-  "enabled": 0,
+  "enabled": 1,
   "is_standard": 0,
   "module": null,
   "channel": "Email",
@@ -1343,8 +1368,8 @@
     "name": "9jffjvvvgb",
     "docstatus": 0,
     "idx": 1,
-    "receiver_by_document_field": null,
-    "receiver_by_role": "CAO",
+    "receiver_by_document_field": "custom_next_approvers",
+    "receiver_by_role": null,
     "cc": null,
     "bcc": null,
     "condition": null,
@@ -1353,13 +1378,14 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Bell - Workforce Plan - Awaiting CAO Approval",
   "docstatus": 0,
   "idx": 0,
-  "enabled": 0,
+  "enabled": 1,
   "is_standard": 0,
   "module": null,
   "channel": "System Notification",
@@ -1393,8 +1419,8 @@
     "name": "8lrrt0ltd1",
     "docstatus": 0,
     "idx": 1,
-    "receiver_by_document_field": null,
-    "receiver_by_role": "CAO",
+    "receiver_by_document_field": "custom_next_approvers",
+    "receiver_by_role": null,
     "cc": null,
     "bcc": null,
     "condition": null,
@@ -1403,7 +1429,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Workforce Plan - Approved",
@@ -1467,13 +1494,14 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Bell - Workforce Plan - Approved",
   "docstatus": 0,
   "idx": 0,
-  "enabled": 0,
+  "enabled": 1,
   "is_standard": 0,
   "module": null,
   "channel": "System Notification",
@@ -1531,7 +1559,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Job Requisition - Returned for Changes",
@@ -1581,13 +1610,14 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Bell - Job Requisition - Returned for Changes",
   "docstatus": 0,
   "idx": 0,
-  "enabled": 0,
+  "enabled": 1,
   "is_standard": 0,
   "module": null,
   "channel": "System Notification",
@@ -1631,13 +1661,14 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Job Requisition - Awaiting HR Manager Approval",
   "docstatus": 0,
   "idx": 0,
-  "enabled": 0,
+  "enabled": 1,
   "is_standard": 0,
   "module": null,
   "channel": "Email",
@@ -1681,13 +1712,14 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Bell - Job Requisition - Awaiting HR Manager Approval",
   "docstatus": 0,
   "idx": 0,
-  "enabled": 0,
+  "enabled": 1,
   "is_standard": 0,
   "module": null,
   "channel": "System Notification",
@@ -1731,7 +1763,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Job Requisition - Approved",
@@ -1809,13 +1842,14 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Bell - Job Requisition - Approved",
   "docstatus": 0,
   "idx": 0,
-  "enabled": 0,
+  "enabled": 1,
   "is_standard": 0,
   "module": null,
   "channel": "System Notification",
@@ -1887,7 +1921,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Job Applicant - Shortlisted",
@@ -1951,7 +1986,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Bell - Job Applicant - Shortlisted",
@@ -2015,7 +2051,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Job Applicant - Rejected",
@@ -2079,7 +2116,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Bell - Job Applicant - Rejected",
@@ -2143,7 +2181,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Job Applicant - Onboarded",
@@ -2221,7 +2260,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Bell - Job Applicant - Onboarded",
@@ -2299,7 +2339,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Job Applicant - Interview Scheduled",
@@ -2363,7 +2404,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Bell - Job Applicant - Interview Scheduled",
@@ -2427,7 +2469,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Job Applicant - Backed Off",
@@ -2491,7 +2534,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Bell - Job Applicant - Backed Off",
@@ -2555,7 +2599,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Job Applicant - Approved to Onboard",
@@ -2619,7 +2664,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Bell - Job Applicant - Approved to Onboard",
@@ -2683,7 +2729,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "CXO Hiring Approval - Returned for Changes",
@@ -2747,13 +2794,14 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Bell - CXO Hiring Approval - Returned for Changes",
   "docstatus": 0,
   "idx": 0,
-  "enabled": 0,
+  "enabled": 1,
   "is_standard": 0,
   "module": null,
   "channel": "System Notification",
@@ -2811,7 +2859,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "CXO Hiring Approval - Rejected",
@@ -2875,13 +2924,14 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Bell - CXO Hiring Approval - Rejected",
   "docstatus": 0,
   "idx": 0,
-  "enabled": 0,
+  "enabled": 1,
   "is_standard": 0,
   "module": null,
   "channel": "System Notification",
@@ -2939,13 +2989,14 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "CXO Hiring Approval - Awaiting CEO Approval",
   "docstatus": 0,
   "idx": 0,
-  "enabled": 0,
+  "enabled": 1,
   "is_standard": 0,
   "module": null,
   "channel": "Email",
@@ -2989,13 +3040,14 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Bell - CXO Hiring Approval - Awaiting CEO Approval",
   "docstatus": 0,
   "idx": 0,
-  "enabled": 0,
+  "enabled": 1,
   "is_standard": 0,
   "module": null,
   "channel": "System Notification",
@@ -3039,13 +3091,14 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "CXO Hiring Approval - Awaiting CAO Approval",
   "docstatus": 0,
   "idx": 0,
-  "enabled": 0,
+  "enabled": 1,
   "is_standard": 0,
   "module": null,
   "channel": "Email",
@@ -3089,13 +3142,14 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Bell - CXO Hiring Approval - Awaiting CAO Approval",
   "docstatus": 0,
   "idx": 0,
-  "enabled": 0,
+  "enabled": 1,
   "is_standard": 0,
   "module": null,
   "channel": "System Notification",
@@ -3139,7 +3193,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "CXO Hiring Approval - Approved",
@@ -3203,13 +3258,14 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Bell - CXO Hiring Approval - Approved",
   "docstatus": 0,
   "idx": 0,
-  "enabled": 0,
+  "enabled": 1,
   "is_standard": 0,
   "module": null,
   "channel": "System Notification",
@@ -3267,7 +3323,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Probation Review - Follow-Up Review Created",
@@ -3331,7 +3388,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Probation Extension - Awaiting HR Approval",
@@ -3381,7 +3439,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Annual Performance Review - Finalized",
@@ -3445,7 +3504,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Annual Performance Review - Awaiting HR Review",
@@ -3495,7 +3555,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Annual Performance Review - Awaiting Employee Discussion",
@@ -3545,7 +3606,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Annual Performance Review - Awaiting Manager Review",
@@ -3595,7 +3657,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Mid-Year Review - Completed",
@@ -3673,7 +3736,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Mid-Year Review - Awaiting Employee Acknowledgement",
@@ -3723,7 +3787,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Mid-Year Review - Awaiting Manager Review",
@@ -3773,7 +3838,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Probation Extension - Rejected",
@@ -3851,7 +3917,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Probation Extension - Approved",
@@ -3929,7 +3996,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Probation Review - Final Decision Recorded",
@@ -4007,7 +4075,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Probation Review - Awaiting HR Review",
@@ -4057,7 +4126,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Probation Review - Awaiting Manager Review",
@@ -4107,7 +4177,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Probation Review - Returned for Changes",
@@ -4157,7 +4228,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Employee Exit - Closed",
@@ -4235,7 +4307,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Employee Exit - Rejected",
@@ -4299,7 +4372,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Employee Exit - Approved",
@@ -4377,7 +4451,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Employee Exit - Awaiting HR Approval",
@@ -4427,7 +4502,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Employee Exit - Awaiting Manager Approval",
@@ -4477,7 +4553,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Leave Application - Rejected",
@@ -4541,7 +4618,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Leave Application - Approved",
@@ -4605,7 +4683,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Leave Application - Awaiting HR Approval",
@@ -4655,7 +4734,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Leave Application - Awaiting Manager Approval",
@@ -4719,7 +4799,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Probation Review Email",
@@ -4769,7 +4850,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "CXO Hiring Approval - Awaiting Head of OD Approval",
@@ -4819,7 +4901,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Bell - CXO Hiring Approval - Awaiting Head of OD Approval",
@@ -4869,7 +4952,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "CXO Hiring Approval - Awaiting CHRO Approval",
@@ -4919,7 +5003,8 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  },
  {
   "name": "Bell - CXO Hiring Approval - Awaiting CHRO Approval",
@@ -4969,6 +5054,7 @@
     "parenttype": "Notification",
     "doctype": "Notification Recipient"
    }
-  ]
+  ],
+  "condition_type": "Python"
  }
 ]

@@ -11,6 +11,11 @@ if doc.status == "Cancelled" and doc.get("custom_budget_consumed") and doc.custo
         onboarded = len(frappe.get_all("Job Applicant", filters={"job_title": ["in", openings], "custom_recruitment_status": "Onboarded"}, fields=["name"]))
     open_positions = max(positions - onboarded, 0)
     release_budget = (flt(doc.custom_annual_budget_impact) / positions * open_positions) if positions else 0
+    # Applicants past CXO approval hold their agreed salary instead of the average.
+    if openings and positions:
+        for a in frappe.get_all("Job Applicant", filters={"job_title": ["in", openings], "custom_reserved_budget": [">", 0]}, fields=["name", "custom_reserved_budget"]):
+            release_budget = release_budget + flt(a.custom_reserved_budget) - flt(doc.custom_annual_budget_impact) / positions
+            frappe.db.set_value("Job Applicant", a.name, "custom_reserved_budget", 0)
     plan = frappe.get_doc("Workforce Plan", doc.custom_budget_plan)
     committed_hc = max(flt(plan.committed_headcount) - open_positions, 0)
     committed_budget = max(flt(plan.committed_budget) - release_budget, 0)

@@ -92,6 +92,9 @@ def _safe_globals(restrict_commit_rollback=False):
 	g["vfq_coi_form_attachment"] = compat.coi_form_attachment
 	g["vfq_coi_reply_mailbox"] = compat.coi_reply_mailbox
 	g["vfq_grant_employee_roles"] = compat.grant_employee_roles
+	from vfq_hr.budget import accrual_pending
+
+	g["vfq_accrual_pending"] = accrual_pending
 	if restrict_commit_rollback:
 		try:
 			for key in ("commit", "rollback", "add_index"):

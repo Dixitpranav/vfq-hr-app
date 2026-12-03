@@ -861,7 +861,7 @@
    "read_only_depends_on": null,
    "depends_on": "eval:doc.role_type=='Replacement'",
    "permlevel": 0,
-   "ignore_user_permissions": 0,
+   "ignore_user_permissions": 1,
    "width": null,
    "print_width": null,
    "columns": 0,
@@ -1609,7 +1609,7 @@
    "read_only_depends_on": null,
    "depends_on": null,
    "permlevel": 0,
-   "ignore_user_permissions": 0,
+   "ignore_user_permissions": 1,
    "width": null,
    "print_width": null,
    "columns": 0,
@@ -3142,5 +3142,5 @@
  ],
  "permissions": [],
  "states": [],
- "modified": "2026-12-02 12:00:00.000000"
+ "modified": "2026-12-03 13:00:00.000000"
 }
