@@ -1,5 +1,12 @@
 # VFQ HR build report
 
+## 16.0.23 (3 Dec 2026): Branch removed
+
+- The hidden Branch field on Job Applicant was mandatory from Shortlisted onwards and blocked the save. The field
+  is removed (patch `remove_branch_from_job_applicant`) and no longer copied to the Employee.
+- The standard Branch fields of Frappe HR (Employee, Job Offer, Payroll Entry, Salary Slip, ...) are hidden, and the
+  Location (Branch) column is gone from the Job Opening register. Existing values stay in the database.
+
 ## 16.0.22 (2 Dec 2026): organisation masters (Function, Department, Position)
 
 The lists live in `setup/seed_data` (`function.json`, `department.json`, `position.json`), are seeded

@@ -33,7 +33,6 @@ if (
         "company": doc.custom_company,
 
         "reports_to": doc.custom_reports_to,
-        "branch": doc.custom_branch,
         "payroll_cost_center": doc.custom_cost_center,
         "job_applicant": doc.name,
         "custom_cxo_approval": cxo_approval_name,

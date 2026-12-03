@@ -4,3 +4,4 @@
 vfq_hr.patches.submit_finalised_flow_documents
 vfq_hr.patches.coi_online_form_email_template
 vfq_hr.patches.org_masters_functions_departments_positions
+vfq_hr.patches.remove_branch_from_job_applicant
